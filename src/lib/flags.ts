@@ -6,7 +6,7 @@ export const FLAGS = {
   /** Block 2: needs the confirmed label and logos with permission */
   SHOW_PARTNERS: false,
   /** "About {service}" links, nav dropdown, footer links: needs the service pages (PR 4) */
-  SHOW_SERVICE_PAGES: false,
+  SHOW_SERVICE_PAGES: true,
   /** Block 5 "Typically …" lines: needs durations for every step */
   SHOW_STEP_DURATIONS: false,
   /** Block 5 "You own the code we write for you.": needs confirmed IP terms */

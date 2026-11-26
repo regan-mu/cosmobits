@@ -451,6 +451,40 @@ select.cb-field {
   pointer-events: none;
 }
 
+/* Inner-page hero (service pages, spec 6.3, 6.5): mesh with the bottom fade
+   only, and the page's single halo at the top right. */
+
+.cb-page-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-top: calc(var(--cb-header-h) + 2.5rem);
+  padding-bottom: 4.5rem;
+}
+
+.cb-page-halo {
+  width: 520px;
+  height: 520px;
+  right: -260px;
+  top: -140px;
+}
+
+@media (min-width: 768px) {
+  .cb-page-halo {
+    width: 860px;
+    height: 860px;
+    right: -300px;
+    top: -260px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .cb-page-hero {
+    padding-top: calc(var(--cb-header-h) + 4rem);
+    padding-bottom: 6rem;
+  }
+}
+
 /* Hero (7.3 block 1, 7.6) -------------------------------------------------- */
 
 .cb-hero {

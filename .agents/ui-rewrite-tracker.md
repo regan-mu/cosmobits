@@ -58,7 +58,7 @@ Progress against [ui-rewrite.md](ui-rewrite.md). Tick an item only when its acce
 - [x] 7.6 Responsive: 38vw at 768–1023; hidden below 768px (owner, 27 Sep 2026); nothing overlaps at 360px
 - [~] Block 2 Partners *(built; behind `SHOW_PARTNERS`: needs label and logos with permission)*
 - [x] Block 3 What we do + `ServicesStack` graphic, 4 service blocks
-- [ ] Block 3 "About {service}" links *(behind `SHOW_SERVICE_PAGES` until PR 4)*
+- [x] Block 3 "About {service}" links *(on since release 2)*
 - [x] Block 4 AI in practice, compact 2-col list, one CTA
 - [x] Block 5 How We Run Our Projects: 4 numbered step cards on a colour band, highlighted card (owner reference pattern)
 - [ ] Block 5 "Typically …" duration lines *(behind `SHOW_STEP_DURATIONS`)*
@@ -75,7 +75,7 @@ Progress against [ui-rewrite.md](ui-rewrite.md). Tick an item only when its acce
 - [x] Block 11 Footer: previous site's layout rebranded (owner, 27 Sep 2026): brand column with contacts, Services/Company/Resources columns, "Made with ♥ in Nairobi"; no newsletter
 - [x] 7.4 Nav: sticky, 104px (owner), transparent → solid after 16px, sentence-case items, active-section dot (owner), "Book a consultation" button, no "Home"
 - [x] 7.4 Mobile menu: full-height sheet, 48px targets, phone at the bottom, focus trapped, Escape closes
-- [ ] 7.4 Services dropdown *(needs service pages, PR 4)*
+- [x] 7.4 Services dropdown *(release 2, 27 Nov 2026; nav is now Services · About · Contact, the AI link moved into the dropdown)*
 - [~] 8.3 One primary CTA label, "Book a consultation" *(points to `#contact` until the booking URL exists)*
 - [x] 8.2 Banned phrases: none in site copy (`npm run check:content`)
 - [x] 4.2 C9 "Software Outsourcing" renamed to "Software licensing"
@@ -85,20 +85,20 @@ Progress against [ui-rewrite.md](ui-rewrite.md). Tick an item only when its acce
 
 ## PR 4: Pages and SEO (spec 9), later round
 
-- [ ] `/services/ai`, `/services/software-development`, `/services/cloud`, `/services/it-equipment`, `/services/software-licensing` (template in 9.4, 500–900 words each)
+- [~] `/services/ai`, `/services/software-development`, `/services/cloud`, `/services/it-equipment`, `/services/software-licensing` (template in 9.4, 500–900 words each) *(release 2, 27 Nov 2026: built from `src/content/services.ts`; ~650–850 words each. Owner review of the copy pending; deepen once O10 facts arrive)*
 - [ ] `/about` (Mission, Vision, Values from 8.4)
 - [ ] `/security`
 - [ ] `/contact` (with map)
 - [ ] `/work` and `/work/[slug]` templates (hidden until content)
-- [ ] Per-route metadata, canonical, `Service` + `BreadcrumbList` schema
-- [~] `robots.ts`, `sitemap.ts` *(built 26 Nov 2026, release 1; live once deployed)*
+- [x] Per-route metadata, canonical, `Service` + `BreadcrumbList` + `FAQPage` schema (service pages; `/about`, `/contact` in release 3)
+- [x] `robots.ts`, `sitemap.ts` *(live 26 Nov 2026; service pages added to the sitemap in release 2)*
 - [ ] Release 4: `/blog` (MDX), launch posts (PHP2Shell, Nov 2026 patch roundup, GIZ *AI Made in Africa*), The AI Brief template (spec 9.0)
 - [ ] Byline title for Regan Muthomi *(owner)*
 - [x] Organization + ProfessionalService JSON-LD on the homepage
 - [ ] 404 page with the "missing bit" grid (7.6)
-- [ ] Per-service OG image variants
+- [x] Per-service OG image variants (`src/lib/og.tsx`, generated at build)
 - [ ] Redirects for any old anchors linked externally
-- [ ] Turn on `SHOW_SERVICE_PAGES` (service block links + nav dropdown + footer links to pages)
+- [x] Turn on `SHOW_SERVICE_PAGES` (service block links + nav dropdown + footer links to pages; "About our AI work" link in the AI block; `/services` redirects to `/#services`)
 
 ## SEO audit: owner tasks (off-site, from the Nov 2026 audit)
 

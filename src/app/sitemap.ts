@@ -1,4 +1,6 @@
 import type { MetadataRoute } from 'next';
+import { SERVICE_PAGES } from '@/content/services';
+import { FLAGS } from '@/lib/flags';
 import { SITE_URL } from '@/lib/seo';
 
 /**
@@ -8,7 +10,10 @@ import { SITE_URL } from '@/lib/seo';
  * here as they ship (service pages, /about, /contact, blog).
  */
 const ROUTES: { path: string; lastModified: string; priority: number }[] = [
-  { path: '/', lastModified: '2026-11-26', priority: 1 },
+  { path: '/', lastModified: '2026-11-27', priority: 1 },
+  ...(FLAGS.SHOW_SERVICE_PAGES
+    ? SERVICE_PAGES.map(({ slug }) => ({ path: `/services/${slug}`, lastModified: '2026-11-27', priority: 0.9 }))
+    : []),
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

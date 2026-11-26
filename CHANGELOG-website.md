@@ -2,6 +2,14 @@
 
 One line per change, so the team can review what moved and why. Spec: `.agents/ui-rewrite.md`. Progress: `.agents/ui-rewrite-tracker.md`.
 
+## 2026-11-27: SEO round, release 2: service pages (branch `seo`)
+
+- Five service pages at `/services/{ai,software-development,cloud,it-equipment,software-licensing}`, built from `src/content/services.ts` by `ServicePage`: hero (mesh + one halo), who it's for, what's included, approach, the shared process steps, FAQ, other services, closing CTA. Copy uses only owner-confirmed facts; no providers, brands, prices or data commitments.
+- Each page has its own title, description, canonical, Open Graph/Twitter tags, `Service` + `BreadcrumbList` + `FAQPage` JSON-LD, and a share image generated at build (`src/lib/og.tsx`, Schibsted Grotesk WOFF in `src/assets/fonts`, OFL).
+- `SHOW_SERVICE_PAGES` on: header nav is Services (dropdown) · About · Contact, with the services as a group in the mobile menu; the section dot runs on the homepage only. Footer Services column, "About {service}" links and an "About our AI work" link point to the pages.
+- Sitemap lists the five pages; `/services` redirects to `/#services`.
+- Google Business Profile linked from the contact section and the JSON-LD (`hasMap`, `sameAs`).
+
 ## 2026-11-26: SEO round, release 1 (branch `seo`)
 
 - Added the Nov 2026 SEO audit as `.agents/seo-audit-2026-11.md` and folded its decisions into spec 9.0; owner tasks O1–O14 are in the tracker.
