@@ -351,6 +351,17 @@ body:has(.cb-site) {
   transform: none;
 }
 
+/* Secondary button: outline, so it never competes with the one filled primary action */
+.cb-btn--outline {
+  background: transparent;
+  color: var(--color-cb-brand);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-cb-brand) 60%, transparent);
+}
+
+.cb-btn--outline:hover {
+  background: color-mix(in srgb, var(--color-cb-brand) 12%, transparent);
+}
+
 .cb-btn--lg {
   min-height: 52px;
   padding: 1rem 1.5rem;

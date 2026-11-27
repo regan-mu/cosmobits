@@ -1047,11 +1047,11 @@ we are passionate about, one-stop shop
 |---|---|---|---|
 | Primary (the one action) | **Book a consultation** | Booking page: a Google Calendar appointment schedule or Calendly link `{{OWNER: booking URL}}`, opening in a new tab; fallback `/contact` | Nav button, hero, AI block, end of every service page |
 | Secondary | See our services | `#services` | Hero only |
-| Contextual | About {service} | Service page | Service blocks |
+| Contextual | Learn more (outline button; screen readers hear "Learn more about {service}") (owner, 27 Nov 2026; was "About {service}") | Service page | Service blocks |
 | Form submit | Send message | none | Contact form |
 | Direct | Call +254 119 699 617 · Email hello@cosmobits.tech · WhatsApp | `tel:` / `mailto:` / `wa.me` | Contact, footer |
 
-Retire these labels: Get Started, Get in Touch (as a button), Start Your Project, Book a Free Consultation, Schedule a Consultation, Schedule a Call, Explore Our Services, Learn More.
+Retire these labels: Get Started, Get in Touch (as a button), Start Your Project, Book a Free Consultation, Schedule a Consultation, Schedule a Call, Explore Our Services. ("Learn more" is back for the homepage service cards only, owner 27 Nov 2026.)
 
 ### 8.4 Before / after for headings and intros not already covered in Section 7
 

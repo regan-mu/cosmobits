@@ -69,10 +69,13 @@ export default function WhatWeDo() {
                       </li>
                     ))}
                   </ul>
+                  {/* "Learn more" (owner, 27 Nov 2026); the hidden text names the service for screen readers */}
                   {FLAGS.SHOW_SERVICE_PAGES && (
-                    <a href={service.href} className="cb-link mt-auto pt-6 font-medium">
-                      About {service.shortName}
-                    </a>
+                    <div className="mt-auto pt-6">
+                      <a href={service.href} className="cb-btn cb-btn--outline">
+                        Learn more<span className="cb-sr-only"> about {service.shortName}</span>
+                      </a>
+                    </div>
                   )}
                 </Reveal>
               );

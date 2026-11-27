@@ -58,7 +58,7 @@ Progress against [ui-rewrite.md](ui-rewrite.md). Tick an item only when its acce
 - [x] 7.6 Responsive: 38vw at 768–1023; hidden below 768px (owner, 27 Sep 2026); nothing overlaps at 360px
 - [~] Block 2 Partners *(built; behind `SHOW_PARTNERS`: needs label and logos with permission)*
 - [x] Block 3 What we do + `ServicesStack` graphic, 4 service blocks
-- [x] Block 3 "About {service}" links *(on since release 2)*
+- [x] Block 3 service links *(on since release 2; "Learn more" outline buttons, owner 27 Nov 2026)*
 - [x] Block 4 AI in practice, compact 2-col list, one CTA
 - [x] Block 5 How We Run Our Projects: 4 numbered step cards on a colour band, highlighted card (owner reference pattern)
 - [ ] Block 5 "Typically …" duration lines *(behind `SHOW_STEP_DURATIONS`)*
