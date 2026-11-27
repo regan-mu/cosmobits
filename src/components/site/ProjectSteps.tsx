@@ -7,14 +7,32 @@ import Reveal from './Reveal';
  * reference pattern). One card is highlighted: the first by default, then
  * whichever the pointer is over. Replaces "Why choose us" and "Our values".
  */
-export default function ProjectSteps() {
+type Props = {
+  /** Section title; service pages pass their own approach title (spec 9.0) */
+  title?: string;
+  /** Paragraphs shown under the title, before the steps (service pages) */
+  intro?: string[];
+};
+
+export default function ProjectSteps({ title = 'How We Run Our Projects', intro }: Props) {
   return (
-    <section id="process" aria-labelledby="process-heading" className="cb-steps-section cb-section">
+    <section
+      id="process"
+      aria-labelledby="process-heading"
+      className={`cb-steps-section cb-section${intro ? ' cb-steps-section--intro' : ''}`}
+    >
       <div className="cb-container">
         <Reveal as="header" className="cb-section-header">
           <h2 id="process-heading" className="cb-h2">
-            How We Run Our Projects
+            {title}
           </h2>
+          {intro && (
+            <div className="mx-auto max-w-3xl space-y-5 pt-3 text-left text-lg text-cb-muted">
+              {intro.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+            </div>
+          )}
         </Reveal>
 
         <ol className="cb-steps grid gap-6 md:grid-cols-2 xl:grid-cols-4">

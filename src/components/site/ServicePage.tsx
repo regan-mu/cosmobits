@@ -10,7 +10,7 @@ import { Halo, HeroMesh } from './decor';
 
 /**
  * Service page template (spec 9.4): hero (mesh + the page's one halo), who it's
- * for, what's included, approach, the shared process steps, FAQ, other
+ * for, what's included, approach with the shared process steps, FAQ, other
  * services, and a closing call to action. Service, BreadcrumbList and FAQPage
  * JSON-LD are rendered alongside.
  */
@@ -149,22 +149,8 @@ export default function ServicePage({ page }: { page: ServicePageContent }) {
         </div>
       </section>
 
-      <section aria-labelledby="approach-heading" className="cb-section cb-section--surface">
-        <div className="cb-container">
-          <Reveal className="mx-auto max-w-3xl">
-            <h2 id="approach-heading" className="cb-h2 text-center">
-              {page.approach.title}
-            </h2>
-            <div className="mt-8 space-y-5 text-lg text-cb-muted">
-              {page.approach.paragraphs.map((p) => (
-                <p key={p}>{p}</p>
-              ))}
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      <ProjectSteps />
+      {/* Approach and the shared process steps, as one section (owner, 27 Nov 2026) */}
+      <ProjectSteps title={page.approach.title} intro={page.approach.paragraphs} />
 
       <section id="faq" aria-labelledby="faq-heading" className="cb-section">
         <div className="cb-container">

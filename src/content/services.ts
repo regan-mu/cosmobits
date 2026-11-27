@@ -87,8 +87,7 @@ export const SERVICE_PAGES: ServicePageContent[] = [
       title: 'How We Approach AI Projects',
       paragraphs: [
         'AI projects go wrong when they start with a tool rather than a problem. We start by measuring the job you want to change: how many questions come in, how long a document takes to process, how far off last quarter’s forecast was. That gives us a baseline, and a fair way to tell whether the system works.',
-        "We'll also tell you when AI isn't the answer. Sometimes a better form, a report or a simple rule fixes the problem faster and for less, and we would rather build that.",
-        'Where open-source models fit, we use them to keep running costs down; where a commercial model does the job better, we explain the trade-off. Either way, the system is tested on your own examples before it goes live, and your team is trained to run it.',
+        "We'll also tell you when AI isn't the answer: sometimes a better form, a report or a simple rule fixes the problem faster and for less. And where open-source models fit, we use them to keep running costs down; where a commercial model does the job better, we explain the trade-off.",
       ],
     },
     faqs: [
@@ -162,7 +161,6 @@ export const SERVICE_PAGES: ServicePageContent[] = [
       title: 'How We Build Software',
       paragraphs: [
         'Before anyone writes code, we talk to the people who will use the system, not only the people who commissioned it. That is where the real requirements are: the workaround someone runs every Friday, or the report a manager rebuilds by hand each month.',
-        'Work then runs in milestones you can see and test. Each one includes testing and security checks, and documentation is written as we go rather than at the end, so your team, or another developer, can understand and extend the system later.',
         'We build systems your team can run without us: readable code, standard tools and a proper handover, not a black box that only we can keep alive.',
       ],
     },
@@ -232,8 +230,7 @@ export const SERVICE_PAGES: ServicePageContent[] = [
       title: 'How We Work in the Cloud',
       paragraphs: [
         "We don't own data centres or resell servers. We design and manage infrastructure on cloud providers' platforms, and recommend the provider and region that fit your workload, your budget and where your data needs to live.",
-        'Every migration starts with an inventory: what you run, what depends on what, and what it costs today. That is the baseline we plan against, and how you will know whether the move paid off.',
-        "Everything we build is written as code and documented, so your team can see exactly what exists and why, and isn't locked into us to change it.",
+        "Every migration starts with an inventory: what you run, what depends on what, and what it costs today, which is how you'll know whether the move paid off. Everything we build is then written as code and documented, so your team can see exactly what exists and why, and isn't locked into us to change it.",
       ],
     },
     faqs: [
@@ -297,7 +294,6 @@ export const SERVICE_PAGES: ServicePageContent[] = [
       title: 'How We Supply Equipment',
       paragraphs: [
         "We start with what the equipment needs to do, not a catalogue: how many people, which applications, how much data, and what happens if it fails. That sets the specification, and keeps you from paying for capacity you'll never use or buying something you outgrow in a year.",
-        'Equipment is only useful once it works. Installation and configuration are part of the job: we rack, cable and set up what we supply, test it, and hand over documentation your team can refer to later.',
         'When the hardware also needs software licences or cloud services, we can handle those too, so one team is responsible for the whole setup.',
       ],
     },
@@ -364,7 +360,6 @@ export const SERVICE_PAGES: ServicePageContent[] = [
       title: 'How We Handle Licensing',
       paragraphs: [
         'Licensing goes wrong in both directions: paying for seats and editions nobody uses, or running unlicensed software without realising it. We start by finding out what you have and what each role needs.',
-        'We then recommend the right editions and agreements, buy them, and keep a record of what you own and when it renews, so renewals are planned rather than discovered.',
         "Because we also supply equipment and run cloud infrastructure, licences can be part of a wider project, set up on the devices and systems they're for.",
       ],
     },

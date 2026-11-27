@@ -645,6 +645,13 @@ select.cb-field {
   background: var(--color-cb-surface);
 }
 
+/* With intro text above the cards (service pages) the band runs from the top
+   of the section to partway down the cards, whatever the intro's height. */
+.cb-steps-section--intro::before {
+  height: auto;
+  bottom: calc(clamp(4rem, 3rem + 4vw, 7.5rem) + 8rem);
+}
+
 .cb-step {
   cursor: pointer;
   border-color: var(--color-cb-border);
