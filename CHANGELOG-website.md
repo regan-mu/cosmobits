@@ -8,7 +8,7 @@ One line per change, so the team can review what moved and why. Spec: `.agents/u
 - Each page has its own title, description, canonical, Open Graph/Twitter tags, `Service` + `BreadcrumbList` + `FAQPage` JSON-LD, and a share image generated at build (`src/lib/og.tsx`, Schibsted Grotesk WOFF in `src/assets/fonts`, OFL).
 - `SHOW_SERVICE_PAGES` on: header nav is Services (dropdown) · About · Contact, with the services as a group in the mobile menu; the section dot runs on the homepage only. Footer Services column, "About {service}" links and an "About our AI work" link point to the pages.
 - Sitemap lists the five pages; `/services` redirects to `/#services`.
-- Service pages: the approach section and the process steps are now one section (owner): the page's approach title, two paragraphs, then the four step cards. Approach text trimmed to two paragraphs per page, dropping lines that repeated the steps or What's Included.
+- Service pages: the approach section and the process steps are now one section (owner): the page's approach title, two paragraphs, then the four step cards, on one even surface background (no partial colour band; owner). Approach text trimmed to two paragraphs per page, dropping lines that repeated the steps or What's Included.
 - Homepage service cards: "Learn more" outline buttons replace the "About {service}" text links (owner). New `.cb-btn--outline` secondary style, so the filled "Book a consultation" stays the only primary button.
 - Google Business Profile linked from the contact section and the JSON-LD (`hasMap`, `sameAs`).
 
