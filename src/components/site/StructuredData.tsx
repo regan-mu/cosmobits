@@ -15,6 +15,7 @@ export default function StructuredData() {
         '@id': `${URL}/#org`,
         name: 'CosmoBits Technologies',
         alternateName: 'CosmoBits',
+        foundingDate: '2025',
         url: URL,
         logo: `${URL}/cosmobits-technologies-logo.png`,
         slogan: TAGLINE,

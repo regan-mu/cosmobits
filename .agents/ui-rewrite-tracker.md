@@ -93,7 +93,7 @@ Progress against [ui-rewrite.md](ui-rewrite.md). Tick an item only when its acce
 - [x] Per-route metadata, canonical, `Service` + `BreadcrumbList` + `FAQPage` schema (service pages; `/about`, `/contact` in release 3)
 - [x] `robots.ts`, `sitemap.ts` *(live 26 Nov 2026; service pages added to the sitemap in release 2)*
 - [ ] Release 4: `/blog` (MDX), launch posts (PHP2Shell, Nov 2026 patch roundup, GIZ *AI Made in Africa*), The AI Brief template (spec 9.0)
-- [ ] Byline title for Regan Muthomi *(owner)*
+- [x] Byline title for Regan Muthomi: Founder *(28 Nov 2026)*
 - [x] Organization + ProfessionalService JSON-LD on the homepage
 - [ ] 404 page with the "missing bit" grid (7.6)
 - [x] Per-service OG image variants (`src/lib/og.tsx`, generated at build)
@@ -183,12 +183,12 @@ Each item says where the value goes once you have it. Filling a value in and fli
 - [ ] 4. Is there a real newsletter list? *(form removed for now)*
 - [x] 5. Hero H1: option A (as in the approved mockup)
 - [ ] 6. Partners: label ("Partners" / "Clients" / "Some of the teams we work with"), logo files and permission → `PARTNERS` in `src/content/site.ts`, then `SHOW_PARTNERS`
-- [ ] 7. Cloud providers and regions you work on; tools (Terraform, Kubernetes, …); any partner status or certifications; hardware brands supplied → service copy in `src/content/site.ts`
-- [ ] 8. AI languages supported (English / Swahili?) → chatbot line in `AI_CAPABILITIES`
-- [ ] 9. Step durations, pricing model, demo cadence, support terms/SLA, code ownership → `PROCESS_STEPS`, then `SHOW_STEP_DURATIONS` / `SHOW_CODE_OWNERSHIP`
+- [~] 7. *(28 Nov 2026: AWS, Microsoft Azure and Google Cloud, on the cloud page and FAQ. Still open: regions, tools, partner status/certifications, hardware brands)* Cloud providers and regions you work on; tools (Terraform, Kubernetes, …); any partner status or certifications; hardware brands supplied → service copy in `src/content/site.ts`
+- [~] 8. *(28 Nov 2026: models are Anthropic's Claude and OpenAI; range from simple chatbots to RAG assistants and multimodal agents, on the AI page. Still open: languages)* AI languages supported (English / Swahili?) → chatbot line in `AI_CAPABILITIES`
+- [~] 9. *(28 Nov 2026: pricing depends on each service and the scope of work, as the FAQs already say. Still open: durations, demo cadence, support/SLA, code ownership)* Step durations, pricing model, demo cadence, support terms/SLA, code ownership → `PROCESS_STEPS`, then `SHOW_STEP_DURATIONS` / `SHOW_CODE_OWNERSHIP`
 - [ ] 10. Confirm each data-handling commitment (DPAs, residency, access, training use, encryption/logging) → `DATA_COMMITMENTS`, then `SHOW_DATA_HANDLING`
 - [ ] 11. First case study → `src/content/work.ts` (section shows when one is `published: true`)
-- [ ] 12. Founding year, client types, team/founder sentence → `ABOUT` in `src/content/site.ts`
+- [~] 12. *(28 Nov 2026: founded 2025, in `ABOUT.foundedYear` and the Organization schema. Still open: client types, team sentence)* Founding year, client types, team/founder sentence → `ABOUT` in `src/content/site.ts`
 - [ ] 13. Photos per the brief (7.8) → `SHOW_ABOUT_PHOTO`
 - [ ] 14. Real stats: years, projects, clients, countries → `STATS`, then `SHOW_STATS`
 - [ ] 15. Reply time: "24 hours" (current) or "one working day"? → `CONTACT.replyTime`

@@ -164,7 +164,7 @@ export const DATA_COMMITMENTS = [
  */
 export const ABOUT = {
   /** Owner to supply; appended to the first paragraph when set */
-  foundedYear: null as number | null,
+  foundedYear: 2025 as number | null,
   /** e.g. "SMEs, NGOs, law firms and fintechs"; replaces the generic "businesses and organisations" */
   clientTypes: null as string | null,
   /** One sentence about the founders or team */

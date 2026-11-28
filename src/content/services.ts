@@ -42,7 +42,7 @@ export const SERVICE_PAGES: ServicePageContent[] = [
     description:
       'Chatbots, document processing, forecasting and workflow automation for businesses in Kenya, built and supported by a Nairobi team.',
     h1: 'AI solutions for businesses in Kenya',
-    lead: "We build AI that takes a specific job off your team's plate: answering customer questions, reading documents, forecasting demand or moving data between systems. Every project starts with the problem, not the technology.",
+    lead: "We build AI that takes a specific job off your team's plate, from a simple chatbot to retrieval-based assistants and multimodal agents: answering customer questions, reading documents, forecasting demand or moving data between systems. Every project starts with the problem, not the technology.",
     audience: [
       {
         title: 'Teams answering the same questions every day',
@@ -60,7 +60,7 @@ export const SERVICE_PAGES: ServicePageContent[] = [
     offerings: [
       {
         title: 'Chatbots and assistants',
-        text: 'Assistants on your website or WhatsApp that answer from your own documents, such as price lists, policies and FAQs, and hand the conversation to a person when a question needs one.',
+        text: 'Assistants on your website or WhatsApp, from a simple FAQ bot to one that searches your own documents before it answers (retrieval-augmented generation, or RAG), handing the conversation to a person when a question needs one.',
       },
       {
         title: 'Document processing',
@@ -79,6 +79,10 @@ export const SERVICE_PAGES: ServicePageContent[] = [
         text: 'Move data between systems, route requests for approval and produce scheduled reports, so staff stop copying and pasting.',
       },
       {
+        title: 'AI agents',
+        text: 'Multimodal agents that read text, images and documents and act on them in your systems, such as logging a request or updating a record, with a person approving the steps that matter.',
+      },
+      {
         title: 'Custom models',
         text: "When an off-the-shelf tool won't do, we train a model on your own data, test it on your real cases before launch and hand it over with documentation.",
       },
@@ -87,7 +91,7 @@ export const SERVICE_PAGES: ServicePageContent[] = [
       title: 'How We Approach AI Projects',
       paragraphs: [
         'AI projects go wrong when they start with a tool rather than a problem. We start by measuring the job you want to change: how many questions come in, how long a document takes to process, how far off last quarter’s forecast was. That gives us a baseline, and a fair way to tell whether the system works.',
-        "We'll also tell you when AI isn't the answer: sometimes a better form, a report or a simple rule fixes the problem faster and for less. And where open-source models fit, we use them to keep running costs down; where a commercial model does the job better, we explain the trade-off.",
+        "We'll also tell you when AI isn't the answer: sometimes a better form, a report or a simple rule fixes the problem faster and for less. We build on Anthropic's Claude and OpenAI's models, choosing per job for quality and running cost, and use open-source models where they keep costs down.",
       ],
     },
     faqs: [
@@ -104,6 +108,10 @@ export const SERVICE_PAGES: ServicePageContent[] = [
       {
         q: 'Do we need a lot of data to get started?',
         a: "Not always. Chatbots and document processing can start from the documents you already have. Forecasting and custom models need history, so we look at what you keep during the assessment and tell you honestly whether it's enough.",
+      },
+      {
+        q: 'Which AI models do you use?',
+        a: "Mainly Anthropic's Claude and OpenAI's models. We pick per job, weighing answer quality against running cost, and test the choice on your own examples. Where an open-source model does the job well enough, it can bring running costs down.",
       },
       { q: 'What happens after the system goes live?', a: AFTER_LAUNCH },
       OUTSIDE_NAIROBI,
@@ -183,7 +191,7 @@ export const SERVICE_PAGES: ServicePageContent[] = [
     name: 'Cloud Infrastructure',
     title: 'Cloud Infrastructure & Migration in Kenya | CosmoBits',
     description:
-      'Cloud architecture, migration, infrastructure as code, monitoring and cost optimisation for businesses in Kenya, from a Nairobi team.',
+      'Cloud architecture, migration and cost optimisation on AWS, Microsoft Azure and Google Cloud for businesses in Kenya, from a Nairobi team.',
     h1: 'Cloud infrastructure design, migration and cost optimisation',
     lead: 'We design your cloud architecture, build it as code, run it day to day, and keep the monthly bill in line with what you actually use.',
     audience: [
@@ -229,11 +237,15 @@ export const SERVICE_PAGES: ServicePageContent[] = [
     approach: {
       title: 'How We Work in the Cloud',
       paragraphs: [
-        "We don't own data centres or resell servers. We design and manage infrastructure on cloud providers' platforms, and recommend the provider and region that fit your workload, your budget and where your data needs to live.",
+        "We don't own data centres or resell servers. We design and manage infrastructure on AWS, Microsoft Azure and Google Cloud, and recommend the provider and region that fit your workload, your budget and where your data needs to live.",
         "Every migration starts with an inventory: what you run, what depends on what, and what it costs today, which is how you'll know whether the move paid off. Everything we build is then written as code and documented, so your team can see exactly what exists and why, and isn't locked into us to change it.",
       ],
     },
     faqs: [
+      {
+        q: 'Which cloud providers do you work with?',
+        a: 'AWS, Microsoft Azure and Google Cloud. We recommend one based on your workload, budget, the tools your team already uses and where your data needs to be hosted, and we can move you between them.',
+      },
       { q: 'How much does a cloud migration cost?', a: scopedPrice('the migration') },
       {
         q: 'Will our systems go down during the migration?',
