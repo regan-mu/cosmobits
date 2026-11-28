@@ -1066,8 +1066,8 @@ Retire these labels: Get Started, Get in Touch (as a button), Start Your Project
 | Final CTA | Let's Talk About Your Next Project / Join the growing number of businesses leveraging AI… | Tell Us What You're Working On. |
 | Contact intro | Ready to transform your business with AI and cutting-edge technology? Get in touch with our team of experts today. | Remove; the heading "Contact" and the form are enough. |
 | Footer blurb | Empowering businesses across Africa with innovative AI solutions and cutting-edge technology. Your trusted partner for digital transformation. | Use the brandline (tagline) only. |
-| Mission (move to /about) | To deliver comprehensive technology solutions … bridges the digital divide while maintaining the highest standards of innovation and service excellence. | "To give African businesses the AI, software and infrastructure they need to compete, built properly and supported after launch." `{{OWNER: approve or edit}}` |
-| Vision (move to /about) | To become the premier AI and technology partner … | "A business in Nairobi, Kampala or Kigali should be able to get world-standard technology work done without leaving the region." `{{OWNER: approve; adjust cities to where you actually operate}}` |
+| Mission (move to /about) | To deliver comprehensive technology solutions … bridges the digital divide while maintaining the highest standards of innovation and service excellence. | "To give African businesses the AI, software and infrastructure they need to compete, built properly and supported after launch." **Approved by the owner, 28 Nov 2026** (`MISSION` in `src/content/site.ts`). |
+| Vision (move to /about) | To become the premier AI and technology partner … | "A future where any business in Africa, whatever its size, can get AI and technology work done to a global standard without leaving the continent." **Approved by the owner, 28 Nov 2026** (`VISION` in `src/content/site.ts`; the city-specific draft was dropped). |
 
 ---
 

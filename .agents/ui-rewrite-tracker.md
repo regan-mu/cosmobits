@@ -183,10 +183,10 @@ Each item says where the value goes once you have it. Filling a value in and fli
 - [ ] 4. Is there a real newsletter list? *(form removed for now)*
 - [x] 5. Hero H1: option A (as in the approved mockup)
 - [ ] 6. Partners: label ("Partners" / "Clients" / "Some of the teams we work with"), logo files and permission → `PARTNERS` in `src/content/site.ts`, then `SHOW_PARTNERS`
-- [~] 7. *(28 Nov 2026: AWS, Microsoft Azure and Google Cloud, on the cloud page and FAQ. Still open: regions, tools, partner status/certifications, hardware brands)* Cloud providers and regions you work on; tools (Terraform, Kubernetes, …); any partner status or certifications; hardware brands supplied → service copy in `src/content/site.ts`
-- [~] 8. *(28 Nov 2026: models are Anthropic's Claude and OpenAI; range from simple chatbots to RAG assistants and multimodal agents, on the AI page. Still open: languages)* AI languages supported (English / Swahili?) → chatbot line in `AI_CAPABILITIES`
-- [~] 9. *(28 Nov 2026: pricing depends on each service and the scope of work, as the FAQs already say. Still open: durations, demo cadence, support/SLA, code ownership)* Step durations, pricing model, demo cadence, support terms/SLA, code ownership → `PROCESS_STEPS`, then `SHOW_STEP_DURATIONS` / `SHOW_CODE_OWNERSHIP`
-- [ ] 10. Confirm each data-handling commitment (DPAs, residency, access, training use, encryption/logging) → `DATA_COMMITMENTS`, then `SHOW_DATA_HANDLING`
+- [~] 7. *(28 Nov 2026: AWS, Microsoft Azure and Google Cloud, on the cloud page and FAQ. No partnerships or certifications yet (owner is working on them; don't mention). Still open: regions, tools, hardware brands)* Cloud providers and regions you work on; tools (Terraform, Kubernetes, …); any partner status or certifications; hardware brands supplied → service copy in `src/content/site.ts`
+- [~] 8. *(28 Nov 2026: models are Anthropic's Claude and OpenAI; range from simple chatbots to RAG assistants and multimodal agents, on the AI page. Languages: mostly English, not limited to it (AI FAQ))* AI languages supported (English / Swahili?) → chatbot line in `AI_CAPABILITIES`
+- [~] 9. *(28 Nov 2026: pricing depends on each service and the scope of work, as the FAQs already say. Support: a support period after launch, then an agreed maintenance fee; new features and out-of-scope work are change requests (AFTER_LAUNCH in services.ts). Code ownership: set by the contract; handed over when agreed, kept by CosmoBits for its own SaaS products (software FAQ). Durations depend on scope. Keep `SHOW_CODE_OWNERSHIP` off: "You own the code" isn't true for every contract. Still open: demo cadence)* Step durations, pricing model, demo cadence, support terms/SLA, code ownership → `PROCESS_STEPS`, then `SHOW_STEP_DURATIONS` / `SHOW_CODE_OWNERSHIP`
+- [~] 10. *(28 Nov 2026: hosting is the client's choice (own servers or chosen cloud provider), driven by their data policies, CosmoBits recommends; data may be used to retrain the client's model when the product needs it. On the AI and cloud FAQs. The homepage block's wording (DPAs, access control, training use) is still unconfirmed, so `SHOW_DATA_HANDLING` stays off)* Confirm each data-handling commitment (DPAs, residency, access, training use, encryption/logging) → `DATA_COMMITMENTS`, then `SHOW_DATA_HANDLING`
 - [ ] 11. First case study → `src/content/work.ts` (section shows when one is `published: true`)
 - [~] 12. *(28 Nov 2026: founded 2025, in `ABOUT.foundedYear` and the Organization schema. Still open: client types, team sentence)* Founding year, client types, team/founder sentence → `ABOUT` in `src/content/site.ts`
 - [ ] 13. Photos per the brief (7.8) → `SHOW_ABOUT_PHOTO`
@@ -195,8 +195,8 @@ Each item says where the value goes once you have it. Filling a value in and fli
 - [ ] 16. Company profile PDF (registration, KRA PIN, tax compliance, directors, references) → `public/cosmobits-company-profile.pdf`, then `SHOW_COMPANY_PROFILE`
 - [ ] 17. Booking link (Google Calendar appointment schedule or Calendly) → `CONTACT.bookingUrl`
 - [ ] 18. British or US spelling *(built with British: "licences", "enquiry")*
-- [ ] 19. Approve rewritten Mission and Vision *(for `/about`, PR 4)*
+- [x] 19. *(28 Nov 2026: approved; `MISSION` / `VISION` in `src/content/site.ts`)* Approve rewritten Mission and Vision *(for `/about`, PR 4)*
 - [ ] 20. Legal review of `/privacy` and `/terms`; ODPC registration status *(ask the reviewer whether the privacy notice must mention the right to complain to the ODPC; that sentence was removed at the owner's request, 27 Sep 2026)*
-- [ ] 21. FAQ answers per service *(PR 4)*
+- [x] 21. FAQ answers per service *(28 Nov 2026: languages, code ownership, M-Pesa, support, data hosting answered; IT-equipment brands and licensing partner status left out by the owner; timelines depend on scope)*
 - [ ] 22. Uni Sans licence decision. The demo font files in `public/FONTS/` are publicly downloadable from the site; consider removing them.
 - [ ] 23. Confirm the block mark is the current logo; replace the old mark in `favicon.ico` and the missing `android-chrome-*.png` icons referenced by `site.webmanifest`

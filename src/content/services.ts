@@ -32,7 +32,7 @@ const scopedPrice = (what: string) =>
   `It depends on the scope of ${what}. After an initial consultation, we talk to the people involved and review your current systems, then send a written proposal with the scope, timeline and price. Nothing is built or bought until you've approved it.`;
 
 const AFTER_LAUNCH =
-  'We deploy it, train your staff and hand over the documentation. Support continues on the terms we agree with you, so there is someone to call when something changes.';
+  'We deploy it, train your staff and hand over the documentation, and a support period follows launch. After that, we can maintain and support it for an agreed maintenance fee. New features or anything outside the original scope are handled as change requests, scoped and priced before work starts.';
 
 export const SERVICE_PAGES: ServicePageContent[] = [
   {
@@ -91,7 +91,7 @@ export const SERVICE_PAGES: ServicePageContent[] = [
       title: 'How We Approach AI Projects',
       paragraphs: [
         'AI projects go wrong when they start with a tool rather than a problem. We start by measuring the job you want to change: how many questions come in, how long a document takes to process, how far off last quarter’s forecast was. That gives us a baseline, and a fair way to tell whether the system works.',
-        "We'll also tell you when AI isn't the answer: sometimes a better form, a report or a simple rule fixes the problem faster and for less. We build on Anthropic's Claude and OpenAI's models, choosing per job for quality and running cost, and use open-source models where they keep costs down.",
+        "We'll also tell you when AI isn't the answer: sometimes a better form, a report or a simple rule fixes the problem faster and for less. We use frontier models, such as Anthropic's Claude and OpenAI's, or open-source models, depending on what the job demands: answer quality, running cost and where your data can go.",
       ],
     },
     faqs: [
@@ -106,12 +106,20 @@ export const SERVICE_PAGES: ServicePageContent[] = [
         a: 'Yes. Assistants can run on your website, on WhatsApp, or both, and hand the conversation over to your staff when a question needs a person.',
       },
       {
+        q: 'Which languages can the assistant work in?',
+        a: "Most of the assistants we build work in English, but they aren't limited to it. The models we use handle many languages, and we test in the ones your customers actually write in.",
+      },
+      {
+        q: 'What happens to our data?',
+        a: "That depends on the system and on your organisation's data policies. Your data can be hosted on your own servers or with the cloud provider you choose; we recommend an option, and you have the final say. If a model needs to improve over time, retraining it on your data is agreed with you as part of the project.",
+      },
+      {
         q: 'Do we need a lot of data to get started?',
         a: "Not always. Chatbots and document processing can start from the documents you already have. Forecasting and custom models need history, so we look at what you keep during the assessment and tell you honestly whether it's enough.",
       },
       {
         q: 'Which AI models do you use?',
-        a: "Mainly Anthropic's Claude and OpenAI's models. We pick per job, weighing answer quality against running cost, and test the choice on your own examples. Where an open-source model does the job well enough, it can bring running costs down.",
+        a: "Frontier models, such as Anthropic's Claude and OpenAI's, or open-source models, depending on what the job demands. We weigh answer quality, running cost and your data requirements, and test the choice on your own examples before it goes live.",
       },
       { q: 'What happens after the system goes live?', a: AFTER_LAUNCH },
       OUTSIDE_NAIROBI,
@@ -154,7 +162,7 @@ export const SERVICE_PAGES: ServicePageContent[] = [
       },
       {
         title: 'API integrations',
-        text: 'Connect your systems to each other and to the services you rely on, such as payment providers, accounting software or messaging, so data moves without anyone retyping it.',
+        text: 'Connect your systems to each other and to the services you rely on, such as M-Pesa and other payment providers, accounting software or messaging, so data moves without anyone retyping it.',
       },
       {
         title: 'DevOps and CI/CD setup',
@@ -181,6 +189,14 @@ export const SERVICE_PAGES: ServicePageContent[] = [
       {
         q: 'Can you connect it to the systems we already use?',
         a: 'Yes. API integrations are a core part of our work, whether that means linking a new system to your existing tools or connecting tools you already have to each other.',
+      },
+      {
+        q: 'Can you integrate M-Pesa?',
+        a: 'Yes. We integrate M-Pesa payments into web apps, mobile apps and internal systems, alongside the other payment providers and services your business uses.',
+      },
+      {
+        q: 'Who owns the code?',
+        a: 'Ownership is set in the contract. When we build a system for you and the agreement says the code is handed over on completion, we hand it over. When the product is our own software offered as a service, we keep the IP and the code, and you use it under the subscription terms.',
       },
       { q: 'Who maintains the software after launch?', a: AFTER_LAUNCH },
       OUTSIDE_NAIROBI,
@@ -254,6 +270,10 @@ export const SERVICE_PAGES: ServicePageContent[] = [
       {
         q: 'Can you reduce our existing cloud bill?',
         a: 'Usually there is room to. Idle resources, oversized servers and storage nobody cleaned up are common. We start with a review of what you run and what you pay, and tell you what we would change, and roughly what it should save, before we change anything.',
+      },
+      {
+        q: 'Where will our data be hosted?',
+        a: "Where your organisation's policies require: on your own servers, or with the cloud provider and region you choose. We recommend an option and explain the trade-offs, and you have the final say.",
       },
       { q: 'What happens after the migration?', a: AFTER_LAUNCH },
     ],
