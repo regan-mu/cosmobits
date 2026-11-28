@@ -22,7 +22,7 @@ const NAV: NavItem[] = [
     children: FLAGS.SHOW_SERVICE_PAGES ? SERVICE_LINKS : undefined,
   },
   { label: 'About', href: '/#about', id: 'about' },
-  { label: 'Contact', href: '/#contact', id: 'contact' },
+  { label: 'Contact', href: '/contact', id: 'contact' },
 ];
 
 /** A section counts as in view once its top passes this far down the viewport (just under the navbar). */
@@ -220,9 +220,9 @@ export default function Header() {
                   linkRefs.current[item.id] = el;
                 }}
                 href={item.href}
-                aria-current={active === item.id ? 'location' : undefined}
+                aria-current={pathname === item.href ? 'page' : active === item.id ? 'location' : undefined}
                 className={`transition-colors ${
-                  active === item.id ? 'text-cb-brand' : 'text-white/80 hover:text-white'
+                  active === item.id || pathname === item.href ? 'text-cb-brand' : 'text-white/80 hover:text-white'
                 }`}
               >
                 {item.label}
@@ -288,9 +288,9 @@ export default function Header() {
                   key={item.href}
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  aria-current={active === item.id ? 'location' : undefined}
+                  aria-current={pathname === item.href ? 'page' : active === item.id ? 'location' : undefined}
                   className={`flex min-h-14 items-center border-b border-cb-border text-xl font-semibold ${
-                    active === item.id ? 'text-cb-brand' : ''
+                    active === item.id || pathname === item.href ? 'text-cb-brand' : ''
                   }`}
                 >
                   {item.label}

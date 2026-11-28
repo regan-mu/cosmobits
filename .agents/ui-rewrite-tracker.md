@@ -88,14 +88,14 @@ Progress against [ui-rewrite.md](ui-rewrite.md). Tick an item only when its acce
 - [~] `/services/ai`, `/services/software-development`, `/services/cloud`, `/services/it-equipment`, `/services/software-licensing` (template in 9.4, 500–900 words each) *(release 2, 27 Nov 2026: built from `src/content/services.ts`; ~650–850 words each. Owner review of the copy pending; deepen once O10 facts arrive)*
 - [ ] `/about` (Mission, Vision, Values from 8.4)
 - [ ] `/security`
-- [ ] `/contact` (with map)
+- [x] `/contact` *(release 3, 28 Nov 2026: homepage contact section as a page, H1 and heading levels shifted, no halo/arc, Maps link to the Google Business Profile instead of an embedded map, `ContactPage` schema, own share image, in the sitemap. Nav and footer "Contact" and the "Book a consultation" fallback now go to `/contact`)*
 - [ ] `/work` and `/work/[slug]` templates (hidden until content)
 - [x] Per-route metadata, canonical, `Service` + `BreadcrumbList` + `FAQPage` schema (service pages; `/about`, `/contact` in release 3)
 - [x] `robots.ts`, `sitemap.ts` *(live 26 Nov 2026; service pages added to the sitemap in release 2)*
 - [ ] Release 4: `/blog` (MDX), launch posts (PHP2Shell, Nov 2026 patch roundup, GIZ *AI Made in Africa*), The AI Brief template (spec 9.0)
 - [x] Byline title for Regan Muthomi: Founder *(28 Nov 2026)*
 - [x] Organization + ProfessionalService JSON-LD on the homepage
-- [ ] 404 page with the "missing bit" grid (7.6)
+- [x] 404 page with the "missing bit" grid (7.6) *(release 3, 28 Nov 2026: `src/app/not-found.tsx` inside the shared `SiteShell`; real 404 status, noindex, links home, to contact and to the five services)*
 - [x] Per-service OG image variants (`src/lib/og.tsx`, generated at build)
 - [ ] Redirects for any old anchors linked externally
 - [x] Turn on `SHOW_SERVICE_PAGES` (service block links + nav dropdown + footer links to pages; "About our AI work" link in the AI block; `/services` redirects to `/#services`)

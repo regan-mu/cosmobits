@@ -34,9 +34,9 @@ export const CONTACT = {
 
 export const TAGLINE = 'Intelligent Solutions, Lasting Impact.';
 
-/** Where "Book a consultation" goes: the booking page once it exists, else the contact section. */
+/** Where "Book a consultation" goes: the booking page once it exists, else /contact (spec 9.0). */
 export const BOOKING = CONTACT.bookingUrl
   ? { href: CONTACT.bookingUrl, external: true }
-  : { href: '/#contact', external: false };
+  : { href: '/contact', external: false };
 
 export const whatsappUrl = (e164: string) => `https://wa.me/${e164.replace(/\D/g, '')}`;

@@ -2,6 +2,13 @@
 
 One line per change, so the team can review what moved and why. Spec: `.agents/ui-rewrite.md`. Progress: `.agents/ui-rewrite-tracker.md`.
 
+## 2026-11-28: SEO round, release 3: contact and 404 (branch `seo`)
+
+- `/contact`: the homepage contact section rendered as a page (`Contact page`), with an H1 and every heading below it one level up, no arc or halo, `ContactPage` JSON-LD, its own share image, and a sitemap entry.
+- "Contact" in the nav and footer, and the "Book a consultation" fallback (until a booking link exists), now go to `/contact` instead of `/#contact`. The header marks the current page with `aria-current="page"`.
+- 404 page (`src/app/not-found.tsx`): a 4×3 grid of bits with one missing, "This Page Is Missing a Bit", links home, to contact and to the five services; real 404 status and noindex.
+- The site layout's shell (skip link, header, footer) moved into `SiteShell`, so the 404 page uses it too.
+
 ## 2026-11-27: SEO round, release 2: service pages (branch `seo`)
 
 - Five service pages at `/services/{ai,software-development,cloud,it-equipment,software-licensing}`, built from `src/content/services.ts` by `ServicePage`: hero (mesh + one halo), who it's for, what's included, approach, the shared process steps, FAQ, other services, closing CTA. Copy uses only owner-confirmed facts; no providers, brands, prices or data commitments.

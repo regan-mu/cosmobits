@@ -14,6 +14,7 @@ const ROUTES: { path: string; lastModified: string; priority: number }[] = [
   ...(FLAGS.SHOW_SERVICE_PAGES
     ? SERVICE_PAGES.map(({ slug }) => ({ path: `/services/${slug}`, lastModified: '2026-11-27', priority: 0.9 }))
     : []),
+  { path: '/contact', lastModified: '2026-11-28', priority: 0.7 },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

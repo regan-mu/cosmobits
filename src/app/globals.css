@@ -462,6 +462,11 @@ select.cb-field {
   pointer-events: none;
 }
 
+/* Inner pages without a hero (contact, 404): clear the fixed header */
+.cb-page-top {
+  padding-top: calc(var(--cb-header-h) + 3rem);
+}
+
 /* Inner-page hero (service pages, spec 6.3, 6.5): mesh with the bottom fade
    only, and the page's single halo at the top right. */
 
