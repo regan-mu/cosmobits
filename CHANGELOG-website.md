@@ -2,6 +2,10 @@
 
 One line per change, so the team can review what moved and why. Spec: `.agents/ui-rewrite.md`. Progress: `.agents/ui-rewrite-tracker.md`.
 
+## 2026-12-08: SEO round: service page hero illustrations (branch `seo`)
+
+- Each service page hero now has its own illustration on the right from 1024px (`ServiceHeroArt`), drawn from the parts of the "What we do" graphic: AI (glass model layer with a node network and a chat exchange), software (browser with code and a phone), cloud (an environment of instances on a network), IT equipment (server rack with the logo's cut corner and a laptop), licensing (a licence with a seal and a key). Decorative SVG, aria-hidden, hidden on smaller screens like the homepage hero graphic. The page's one halo now sits behind the illustration. Requested by the owner because the right half of the hero was empty.
+
 ## 2026-11-28: SEO round, release 3: contact and 404 (branch `seo`)
 
 - `/contact`: the homepage contact section rendered as a page (`Contact page`), with an H1 and every heading below it one level up, no arc or halo, `ContactPage` JSON-LD, its own share image, and a sitemap entry.

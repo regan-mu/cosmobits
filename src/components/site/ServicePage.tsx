@@ -1,12 +1,13 @@
-import Link from 'next/link';
-import { ArrowUpRight, CheckCircle2, ChevronDown } from 'lucide-react';
-import { SERVICE_PAGES, type ServicePageContent } from '@/content/services';
-import { BUSINESS_ID, SITE_URL } from '@/lib/seo';
-import BookingLink from './BookingLink';
-import JsonLd from './JsonLd';
-import ProjectSteps from './ProjectSteps';
-import Reveal from './Reveal';
-import { Halo, HeroMesh } from './decor';
+import Link from "next/link";
+import { ArrowUpRight, CheckCircle2, ChevronDown } from "lucide-react";
+import { SERVICE_PAGES, type ServicePageContent } from "@/content/services";
+import { BUSINESS_ID, SITE_URL } from "@/lib/seo";
+import BookingLink from "./BookingLink";
+import JsonLd from "./JsonLd";
+import ProjectSteps from "./ProjectSteps";
+import Reveal from "./Reveal";
+import ServiceHeroArt from "./ServiceHeroArt";
+import { Halo, HeroMesh } from "./decor";
 
 /**
  * Service page template (spec 9.4): hero (mesh + the page's one halo), who it's
@@ -19,40 +20,49 @@ export default function ServicePage({ page }: { page: ServicePageContent }) {
   const others = SERVICE_PAGES.filter((s) => s.slug !== page.slug);
 
   const schema = {
-    '@context': 'https://schema.org',
-    '@graph': [
+    "@context": "https://schema.org",
+    "@graph": [
       {
-        '@type': 'Service',
-        '@id': `${url}#service`,
+        "@type": "Service",
+        "@id": `${url}#service`,
         name: page.name,
         serviceType: page.name,
         description: page.description,
         url,
         // Same @id as the homepage's ProfessionalService, with enough to stand alone on this page
-        provider: { '@type': 'ProfessionalService', '@id': BUSINESS_ID, name: 'CosmoBits Technologies', url: SITE_URL },
-        areaServed: { '@type': 'Country', name: 'Kenya' },
+        provider: {
+          "@type": "ProfessionalService",
+          "@id": BUSINESS_ID,
+          name: "CosmoBits Technologies",
+          url: SITE_URL,
+        },
+        areaServed: { "@type": "Country", name: "Kenya" },
         hasOfferCatalog: {
-          '@type': 'OfferCatalog',
+          "@type": "OfferCatalog",
           name: page.name,
           itemListElement: page.offerings.map((o) => ({
-            '@type': 'Offer',
-            itemOffered: { '@type': 'Service', name: o.title, description: o.text },
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: o.title,
+              description: o.text,
+            },
           })),
         },
       },
       {
-        '@type': 'BreadcrumbList',
+        "@type": "BreadcrumbList",
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
-          { '@type': 'ListItem', position: 2, name: page.name, item: url },
+          { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+          { "@type": "ListItem", position: 2, name: page.name, item: url },
         ],
       },
       {
-        '@type': 'FAQPage',
+        "@type": "FAQPage",
         mainEntity: page.faqs.map((f) => ({
-          '@type': 'Question',
+          "@type": "Question",
           name: f.q,
-          acceptedAnswer: { '@type': 'Answer', text: f.a },
+          acceptedAnswer: { "@type": "Answer", text: f.a },
         })),
       },
     ],
@@ -62,47 +72,56 @@ export default function ServicePage({ page }: { page: ServicePageContent }) {
     <article>
       <JsonLd data={schema} />
 
-      {/* Hero: mesh (bottom fade only, no graphic) and the page's single halo (spec 6.3, 6.5) */}
+      {/* Hero: mesh (bottom fade only), the page's single halo (spec 6.3, 6.5), and the service illustration from 1024px */}
       <section aria-labelledby="page-heading" className="cb-page-hero">
         <HeroMesh hole={false} />
         <Halo className="cb-page-halo" />
-        <div className="cb-container">
-          <nav aria-label="Breadcrumb">
-            <ol className="cb-small flex flex-wrap items-center gap-2 text-cb-muted">
-              <li>
-                <Link href="/" className="hover:text-cb-text">
-                  Home
-                </Link>
-              </li>
-              <li aria-hidden="true">/</li>
-              <li>
-                <Link href="/#services" className="hover:text-cb-text">
-                  Services
-                </Link>
-              </li>
-              <li aria-hidden="true">/</li>
-              <li aria-current="page" className="text-cb-text">
-                {page.name}
-              </li>
-            </ol>
-          </nav>
-          <h1 id="page-heading" className="cb-display mt-6 max-w-[22ch] text-balance">
-            {page.h1}
-          </h1>
-          <p className="cb-lead mt-6 max-w-[60ch]">{page.lead}</p>
-          <div className="cb-hero__ctas mt-8">
-            <BookingLink className="cb-btn cb-btn--lg" />
-            <a
-              href="#faq"
-              className="cb-link relative after:absolute after:-inset-x-2 after:-inset-y-3 after:content-['']"
+        <div className="cb-container cb-page-hero__inner">
+          <div>
+            <nav aria-label="Breadcrumb">
+              <ol className="cb-small flex flex-wrap items-center gap-2 text-cb-muted">
+                <li>
+                  <Link href="/" className="hover:text-cb-text">
+                    Home
+                  </Link>
+                </li>
+                <li aria-hidden="true">/</li>
+                <li>
+                  <Link href="/#services" className="hover:text-cb-text">
+                    Services
+                  </Link>
+                </li>
+                <li aria-hidden="true">/</li>
+                <li aria-current="page" className="text-cb-text">
+                  {page.name}
+                </li>
+              </ol>
+            </nav>
+            <h1
+              id="page-heading"
+              className="cb-display mt-6 max-w-[22ch] text-balance"
             >
-              Common questions
-            </a>
+              {page.h1}
+            </h1>
+            <p className="cb-lead mt-6 max-w-[60ch]">{page.lead}</p>
+            <div className="cb-hero__ctas mt-8">
+              <BookingLink className="cb-btn cb-btn--lg" />
+              <a
+                href="#faq"
+                className="cb-link relative after:absolute after:-inset-x-2 after:-inset-y-3 after:content-['']"
+              >
+                Common questions
+              </a>
+            </div>
           </div>
+          <ServiceHeroArt slug={page.slug} />
         </div>
       </section>
 
-      <section aria-labelledby="audience-heading" className="cb-section cb-section--surface">
+      <section
+        aria-labelledby="audience-heading"
+        className="cb-section cb-section--surface"
+      >
         <div className="cb-container">
           <Reveal as="header" className="cb-section-header">
             <h2 id="audience-heading" className="cb-h2">
@@ -140,7 +159,12 @@ export default function ServicePage({ page }: { page: ServicePageContent }) {
                 delay={(i % 3) * 100}
                 className="rounded-xl border border-cb-border bg-cb-surface p-6 lg:p-7"
               >
-                <CheckCircle2 size={22} strokeWidth={2} aria-hidden="true" className="mb-4 text-cb-brand" />
+                <CheckCircle2
+                  size={22}
+                  strokeWidth={2}
+                  aria-hidden="true"
+                  className="mb-4 text-cb-brand"
+                />
                 <h3 className="cb-h4 text-cb-text">{item.title}</h3>
                 <p className="mt-2 text-cb-muted">{item.text}</p>
               </Reveal>
@@ -150,7 +174,10 @@ export default function ServicePage({ page }: { page: ServicePageContent }) {
       </section>
 
       {/* Approach and the shared process steps, as one section (owner, 27 Nov 2026) */}
-      <ProjectSteps title={page.approach.title} intro={page.approach.paragraphs} />
+      <ProjectSteps
+        title={page.approach.title}
+        intro={page.approach.paragraphs}
+      />
 
       <section id="faq" aria-labelledby="faq-heading" className="cb-section">
         <div className="cb-container">
@@ -177,7 +204,10 @@ export default function ServicePage({ page }: { page: ServicePageContent }) {
         </div>
       </section>
 
-      <section aria-labelledby="others-heading" className="cb-section cb-section--surface">
+      <section
+        aria-labelledby="others-heading"
+        className="cb-section cb-section--surface"
+      >
         <div className="cb-container">
           <Reveal as="header" className="cb-section-header">
             <h2 id="others-heading" className="cb-h2">
@@ -192,7 +222,11 @@ export default function ServicePage({ page }: { page: ServicePageContent }) {
                   className="flex h-full min-h-20 items-center justify-between gap-3 rounded-xl border border-cb-border bg-cb-bg p-6 transition-colors hover:border-cb-brand/40"
                 >
                   <span className="cb-h4 text-cb-text">{s.name}</span>
-                  <ArrowUpRight size={18} aria-hidden="true" className="shrink-0 text-cb-brand" />
+                  <ArrowUpRight
+                    size={18}
+                    aria-hidden="true"
+                    className="shrink-0 text-cb-brand"
+                  />
                 </a>
               </li>
             ))}
@@ -206,7 +240,8 @@ export default function ServicePage({ page }: { page: ServicePageContent }) {
             Tell Us What You&apos;re Working On
           </h2>
           <p className="cb-lead mx-auto mt-4">
-            A first call to understand the problem. We&apos;ll tell you if we&apos;re not the right fit.
+            A first call to understand the problem. We&apos;ll tell you if
+            we&apos;re not the right fit.
           </p>
           <BookingLink className="cb-btn cb-btn--lg mt-8" />
         </Reveal>
