@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Clock } from "lucide-react";
 import { cache } from "react";
 import ApplyForm from "@/components/site/ApplyForm";
 import JsonLd from "@/components/site/JsonLd";
@@ -102,7 +103,7 @@ function jobPostingSchema(job: PublicJob) {
 
 // Prose styles as utilities (globals.css edits go stale in next dev here)
 const PROSE = [
-  "max-w-[68ch] text-cb-muted",
+  "text-cb-muted",
   "[&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:leading-tight [&_h2]:tracking-[-0.01em] [&_h2]:mt-12 [&_h2]:mb-4 [&_h2]:text-cb-text [&_h2:first-child]:mt-0",
   "[&_h3]:mt-8 [&_h3]:mb-3 [&_h3]:text-lg [&_h3]:font-semibold [&_h3]:text-cb-text",
   "[&_h4]:mt-6 [&_h4]:mb-2 [&_h4]:font-semibold [&_h4]:text-cb-text",
@@ -111,6 +112,32 @@ const PROSE = [
   "[&_li]:pl-1 [&_li::marker]:text-cb-brand [&_li_ul]:mt-2 [&_li_ul]:mb-0",
   "[&_a]:text-cb-brand [&_a]:underline [&_a]:underline-offset-4",
 ].join(" ");
+
+/** Centred reading column shared by the hero, description and form. An inner wrapper, because
+ * .cb-container sets its own max-width in plain CSS, which beats max-w-* utilities. */
+const COLUMN = "mx-auto w-full max-w-3xl";
+
+/** The cap/deadline rule as a banner, so applicants see it before they start. */
+function ClosingBanner({
+  text,
+  className = "",
+}: {
+  text: string;
+  className?: string;
+}) {
+  return (
+    <p
+      className={`flex items-start gap-3 rounded-xl border border-cb-brand/40 bg-cb-brand/10 px-5 py-4 font-medium text-cb-text ${className}`}
+    >
+      <Clock
+        size={20}
+        aria-hidden="true"
+        className="mt-0.5 shrink-0 text-cb-brand"
+      />
+      {text}
+    </p>
+  );
+}
 
 export default async function JobPage({ params }: Props) {
   const job = await loadJob((await params).slug);
@@ -127,27 +154,27 @@ export default async function JobPage({ params }: Props) {
         <HeroMesh hole={false} />
         <Halo className="cb-page-halo" />
         <div className="cb-container">
-          <h1 id="job-heading" className="cb-display max-w-[22ch] text-balance">
-            {job.title}
-          </h1>
-          <ul className="mt-6 flex flex-wrap gap-2" aria-label="Role details">
-            {facts.map((fact) => (
-              <li
-                key={fact}
-                className="cb-small rounded-full border border-cb-border bg-cb-surface px-3 py-1.5 text-cb-text"
-              >
-                {fact}
-              </li>
-            ))}
-          </ul>
-          <p className="cb-lead mt-6 max-w-[60ch]">{job.summary}</p>
-          <div className="cb-hero__ctas mt-8">
-            <a href="#apply" className="cb-btn cb-btn--lg">
-              Apply now
-            </a>
-            {closing && (
-              <p className="cb-small max-w-[44ch] text-cb-muted">{closing}</p>
-            )}
+          <div className={COLUMN}>
+            <h1 id="job-heading" className="cb-display text-balance">
+              {job.title}
+            </h1>
+            <ul className="mt-6 flex flex-wrap gap-2" aria-label="Role details">
+              {facts.map((fact) => (
+                <li
+                  key={fact}
+                  className="cb-small rounded-full border border-cb-border bg-cb-surface px-3 py-1.5 text-cb-text"
+                >
+                  {fact}
+                </li>
+              ))}
+            </ul>
+            <p className="cb-lead mt-6">{job.summary}</p>
+            {closing && <ClosingBanner text={closing} className="mt-8" />}
+            <div className="cb-hero__ctas mt-8">
+              <a href="#apply" className="cb-btn cb-btn--lg">
+                Apply now
+              </a>
+            </div>
           </div>
         </div>
       </section>
@@ -157,11 +184,13 @@ export default async function JobPage({ params }: Props) {
         className="pb-[clamp(4rem,3rem+4vw,7.5rem)]"
       >
         <div className="cb-container">
-          {/* Sanitised on save in the admin API (sanitizeDescription) */}
-          <div
-            className={PROSE}
-            dangerouslySetInnerHTML={{ __html: job.description }}
-          />
+          <div className={COLUMN}>
+            {/* Sanitised on save in the admin API (sanitizeDescription) */}
+            <div
+              className={PROSE}
+              dangerouslySetInnerHTML={{ __html: job.description }}
+            />
+          </div>
         </div>
       </section>
 
@@ -170,20 +199,22 @@ export default async function JobPage({ params }: Props) {
         aria-labelledby="apply-heading"
         className="cb-section cb-section--surface scroll-mt-20"
       >
-        <div className="cb-container max-w-3xl">
-          <h2 id="apply-heading" className="cb-h2">
-            Apply for This Role
-          </h2>
-          {closing && <p className="mt-3 text-cb-muted">{closing}</p>}
-          <div className="mt-8">
-            <RecaptchaProvider>
-              <ApplyForm
-                jobId={job.id}
-                jobTitle={job.title}
-                askGithub={job.askGithub}
-                askLinkedin={job.askLinkedin}
-              />
-            </RecaptchaProvider>
+        <div className="cb-container">
+          <div className={COLUMN}>
+            <h2 id="apply-heading" className="cb-h2">
+              Apply for This Role
+            </h2>
+            {closing && <ClosingBanner text={closing} className="mt-6" />}
+            <div className="mt-8">
+              <RecaptchaProvider>
+                <ApplyForm
+                  jobId={job.id}
+                  jobTitle={job.title}
+                  askGithub={job.askGithub}
+                  askLinkedin={job.askLinkedin}
+                />
+              </RecaptchaProvider>
+            </div>
           </div>
         </div>
       </section>
