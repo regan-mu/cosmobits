@@ -75,8 +75,9 @@ export default function ServicePage({ page }: { page: ServicePageContent }) {
       {/* Hero: mesh (bottom fade only), the page's single halo (spec 6.3, 6.5), and the service illustration from 1024px */}
       <section aria-labelledby="page-heading" className="cb-page-hero">
         <HeroMesh hole={false} />
-        <Halo className="cb-page-halo" />
-        <div className="cb-container cb-page-hero__inner">
+        {/* Below 1024px; from 1024px the halo is drawn behind the art (ServiceHeroArt) */}
+        <Halo className="cb-page-halo lg:hidden" />
+        <div className="cb-container lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] lg:items-center lg:gap-16">
           <div>
             <nav aria-label="Breadcrumb">
               <ol className="cb-small flex flex-wrap items-center gap-2 text-cb-muted">

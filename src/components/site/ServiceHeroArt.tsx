@@ -1,12 +1,13 @@
 import type { ReactNode } from "react";
+import { Halo } from "./decor";
 
 /**
  * Service page hero illustrations, one per service, drawn in the same parts as
  * the "What we do" stack (ServicesStack.tsx): the AI glass layer, the lilac
  * software panel, the outlined cloud instances and the hardware block with the
  * logo's cut corner. Decorative (the H1 and lead carry the meaning), so they
- * are aria-hidden. Shown from 1024px; hidden on smaller screens like the
- * homepage hero graphic.
+ * are aria-hidden. Shown from 1024px with the page's halo behind it; hidden on
+ * smaller screens like the homepage hero graphic.
  */
 
 const LILAC = "#C496C4";
@@ -574,7 +575,14 @@ export default function ServiceHeroArt({ slug }: { slug: string }) {
   const Art = ART[slug];
   if (!Art) return null;
   return (
-    <div className="cb-page-hero__art">
+    // Layout lives in utilities, not globals.css, so it hot-reloads in next dev.
+    // From 1024px the page's halo sits here, centred behind the art; below
+    // that the art is hidden and ServicePage shows the corner halo instead.
+    <div className="relative hidden lg:block [&>svg]:block [&>svg]:h-auto [&>svg]:w-full">
+      <Halo
+        size={860}
+        className="left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
+      />
       <Art />
     </div>
   );

@@ -494,39 +494,10 @@ select.cb-field {
   }
 }
 
-.cb-page-hero__art {
-  display: none;
-}
-
 @media (min-width: 1024px) {
   .cb-page-hero {
     padding-top: calc(var(--cb-header-h) + 4rem);
     padding-bottom: 6rem;
-  }
-
-  .cb-page-hero__inner {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
-    align-items: center;
-    gap: 4rem;
-  }
-
-  .cb-page-hero__art {
-    display: block;
-  }
-
-  .cb-page-hero__art svg {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-
-  /* Centre the halo behind the illustration (art column is 440px wide at the
-     container's right edge) */
-  .cb-page-halo {
-    right: auto;
-    left: calc(50% + min(640px, 50% - var(--cb-pad)) - 220px - 430px);
-    top: calc(50% - 430px + var(--cb-header-h) / 2);
   }
 }
 
