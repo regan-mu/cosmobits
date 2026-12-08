@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import SiteShell from '@/components/site/SiteShell';
 import { SERVICE_LINKS } from '@/content/services';
+import { FLAGS } from '@/lib/flags';
 
 export const metadata: Metadata = {
   title: 'Page not found',
@@ -75,6 +76,14 @@ export default function NotFound() {
             >
               Contact us
             </Link>
+            {FLAGS.SHOW_CAREERS && (
+              <Link
+                href="/careers"
+                className="cb-link relative after:absolute after:-inset-x-2 after:-inset-y-3 after:content-['']"
+              >
+                Careers
+              </Link>
+            )}
           </div>
 
           <nav aria-labelledby="not-found-services" className="mt-14 w-full max-w-3xl border-t border-cb-border pt-8">

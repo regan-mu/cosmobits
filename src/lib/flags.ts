@@ -19,4 +19,6 @@ export const FLAGS = {
   SHOW_STATS: false,
   /** Procurement line in Contact: needs public/cosmobits-company-profile.pdf */
   SHOW_COMPANY_PROFILE: false,
+  /** /careers link in the footer, 404 page and sitemap (owner, 8 Dec 2026) */
+  SHOW_CAREERS: true,
 } as const;

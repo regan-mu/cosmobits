@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { SERVICE_PAGES } from '@/content/services';
 import { FLAGS } from '@/lib/flags';
+import { getLiveJobs } from '@/lib/jobs';
 import { SITE_URL } from '@/lib/seo';
 
 /**
@@ -17,10 +18,22 @@ const ROUTES: { path: string; lastModified: string; priority: number }[] = [
   { path: '/contact', lastModified: '2026-11-28', priority: 0.7 },
 ];
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  return ROUTES.map(({ path, lastModified, priority }) => ({
+// Live jobs come from the database, so refresh with the careers pages
+export const revalidate = 300;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const pages: MetadataRoute.Sitemap = ROUTES.map(({ path, lastModified, priority }) => ({
     url: `${SITE_URL}${path === '/' ? '' : path}`,
     lastModified,
     priority,
   }));
+  if (!FLAGS.SHOW_CAREERS) return pages;
+
+  // Only live jobs (getLiveJobs never throws: a database problem just leaves them out)
+  const jobs = await getLiveJobs();
+  return [
+    ...pages,
+    { url: `${SITE_URL}/careers`, lastModified: jobs[0]?.updatedAt ?? '2026-12-08', priority: 0.6 },
+    ...jobs.map((job) => ({ url: `${SITE_URL}/careers/${job.slug}`, lastModified: job.updatedAt, priority: 0.6 })),
+  ];
 }

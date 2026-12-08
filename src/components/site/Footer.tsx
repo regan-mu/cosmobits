@@ -32,6 +32,7 @@ const COLUMNS: { title: string; links: { name: string; href: string }[] }[] = [
     title: 'Company',
     links: [
       { name: 'About Us', href: '/#about' },
+      ...(FLAGS.SHOW_CAREERS ? [{ name: 'Careers', href: '/careers' }] : []),
       { name: 'Contact', href: '/contact' },
     ],
   },
