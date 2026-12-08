@@ -164,12 +164,18 @@ export const DATA_COMMITMENTS = [
  */
 export const ABOUT = {
   /** Owner to supply; appended to the first paragraph when set */
-  foundedYear: null as number | null,
+  foundedYear: 2025 as number | null,
   /** e.g. "SMEs, NGOs, law firms and fintechs"; replaces the generic "businesses and organisations" */
   clientTypes: null as string | null,
   /** One sentence about the founders or team */
   teamSentence: null as string | null,
 };
+
+/** /about (spec 8.4), approved by the owner 28 Nov 2026 */
+export const MISSION =
+  'To give African businesses the AI, software and infrastructure they need to compete, built properly and supported after launch.';
+export const VISION =
+  'A future where any business in Africa, whatever its size, can get AI and technology work done to a global standard without leaving the continent.';
 
 /** Block 8, right column (owner preference: the previous site's principles, rewritten plainly) */
 export const PRINCIPLES = [

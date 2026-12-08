@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight, Heart, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { AI_SERVICE, SERVICES } from '@/content/site';
+import { SERVICE_LINKS } from '@/content/services';
 import { CONTACT, TAGLINE, whatsappUrl } from '@/lib/contact';
 import { FLAGS } from '@/lib/flags';
 import IconTile from './IconTile';
@@ -16,20 +17,23 @@ const DETAIL = `mt-0.5 text-sm leading-5 ${MUTED} transition-colors`;
 const HIT = "relative after:absolute after:-inset-x-2 after:-inset-y-3 after:content-['']";
 
 
-// Until the service pages exist (PR 4), link to each service's block on the homepage.
+// With the service pages off, link to each service's block on the homepage instead.
 const COLUMNS: { title: string; links: { name: string; href: string }[] }[] = [
   {
     title: 'Services',
-    links: [
-      { name: 'AI', href: FLAGS.SHOW_SERVICE_PAGES ? AI_SERVICE.href : `/#${AI_SERVICE.id}` },
-      ...SERVICES.map((s) => ({ name: s.name, href: FLAGS.SHOW_SERVICE_PAGES ? s.href : `/#${s.id}` })),
-    ],
+    links: FLAGS.SHOW_SERVICE_PAGES
+      ? SERVICE_LINKS
+      : [
+          { name: 'AI', href: `/#${AI_SERVICE.id}` },
+          ...SERVICES.map((s) => ({ name: s.name, href: `/#${s.id}` })),
+        ],
   },
   {
     title: 'Company',
     links: [
       { name: 'About Us', href: '/#about' },
-      { name: 'Contact', href: '/#contact' },
+      ...(FLAGS.SHOW_CAREERS ? [{ name: 'Careers', href: '/careers' }] : []),
+      { name: 'Contact', href: '/contact' },
     ],
   },
   {

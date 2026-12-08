@@ -39,7 +39,7 @@ function FieldError({ id, message }: { id: string; message?: string }) {
 }
 
 /** Enquiry / quote form (spec 7.3 block 10). Posts to /api/contact with a reCAPTCHA v3 token. */
-export default function ContactForm() {
+export default function ContactForm({ titleAs: Title = 'h3' }: { titleAs?: 'h2' | 'h3' } = {}) {
   const { executeRecaptcha } = useGoogleReCaptcha();
   const [status, setStatus] = useState<Status>({ kind: 'idle' });
 
@@ -87,7 +87,7 @@ export default function ContactForm() {
         <span className="flex h-20 w-20 items-center justify-center rounded-full bg-cb-brand/10">
           <CheckCircle2 size={40} strokeWidth={1.75} aria-hidden="true" className="text-cb-brand" />
         </span>
-        <h3 className="cb-h4 mt-6 text-cb-text">Message Sent</h3>
+        <Title className="cb-h4 mt-6 text-cb-text">Message Sent</Title>
         <p className="mt-2 max-w-[40ch] text-cb-muted">
           Thanks, we&apos;ve got your message and will reply {CONTACT.replyTime}.
         </p>
@@ -114,9 +114,9 @@ export default function ContactForm() {
       <div className="flex items-center gap-4">
         <IconTile icon={Building2} />
         <div>
-          <h3 id="contact-form-heading" className="cb-h4 text-cb-text">
+          <Title id="contact-form-heading" className="cb-h4 text-cb-text">
             Send Us a Message
-          </h3>
+          </Title>
           <p className="cb-small mt-0.5 text-cb-muted">We&apos;ll respond {CONTACT.replyTime}.</p>
         </div>
       </div>

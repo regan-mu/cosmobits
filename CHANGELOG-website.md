@@ -2,6 +2,40 @@
 
 One line per change, so the team can review what moved and why. Spec: `.agents/ui-rewrite.md`. Progress: `.agents/ui-rewrite-tracker.md`.
 
+## 2026-12-08: Careers (branch `careers`)
+
+- Visible breadcrumb trails removed from the service, careers and job pages (owner). The `BreadcrumbList` structured data stays, since it only affects how search results show the page's path.
+
+- **Job adverts:** `/careers` and `/careers/<slug>`, managed in the admin under Jobs. Each advert shows its facts (type, workplace, office, dates, pay) and a "first N applications / closes on" line built from its settings, plus `JobPosting` structured data.
+- **Applying:** an apply form with a CV upload (PDF or Word, up to 4 MB) and optional GitHub and LinkedIn fields per job. It has a consent checkbox, reCAPTCHA and a honeypot. Applications, CVs and status history are stored in Postgres, with a confirmation email to the applicant and a notice to the team.
+- **When a job leaves the site:** a job is public only while it's open, before its closing date and under its application cap. When any of those ends, it leaves the list and the sitemap, and its URL returns 404 (owner). The application that fills the cap closes the job.
+- **Admin:** Jobs (create, edit, open/close) and Applications (filter by job and status, download the CV, change status with comments). The rich-text editor gained optional heading buttons for adverts.
+- **Footer and 404 page:** "Careers" link in the footer and on the 404 page.
+- **First advert:** AI Engineering Intern added as a draft, waiting for a closing date.
+
+## 2026-12-08: SEO round: service page hero illustrations (branch `seo`)
+
+- Each service page hero now has its own illustration on the right from 1024px (`ServiceHeroArt`), drawn from the parts of the "What we do" graphic: AI (glass model layer with a node network and a chat exchange), software (browser with code and a phone), cloud (an environment of instances on a network), IT equipment (server rack with the logo's cut corner and a laptop), licensing (a licence with a seal and a key). Decorative SVG, aria-hidden, hidden on smaller screens like the homepage hero graphic. The page's one halo now sits behind the illustration. Requested by the owner because the right half of the hero was empty.
+
+## 2026-11-28: SEO round, release 3: contact and 404 (branch `seo`)
+
+- `/contact`: the homepage contact section rendered as a page (`Contact page`), with an H1 and every heading below it one level up, no arc or halo, `ContactPage` JSON-LD, its own share image, and a sitemap entry.
+- "Contact" in the nav and footer, and the "Book a consultation" fallback (until a booking link exists), now go to `/contact` instead of `/#contact`. The header marks the current page with `aria-current="page"`.
+- 404 page (`src/app/not-found.tsx`): a 4×3 grid of bits with one missing, "This Page Is Missing a Bit", links home, to contact and to the five services; real 404 status and noindex.
+- The site layout's shell (skip link, header, footer) moved into `SiteShell`, so the 404 page uses it too.
+
+## 2026-11-27: SEO round, release 2: service pages (branch `seo`)
+
+- Five service pages at `/services/{ai,software-development,cloud,it-equipment,software-licensing}`, built from `src/content/services.ts` by `ServicePage`: hero (mesh + one halo), who it's for, what's included, approach, the shared process steps, FAQ, other services, closing CTA. Copy uses only owner-confirmed facts; no providers, brands, prices or data commitments.
+- Each page has its own title, description, canonical, Open Graph/Twitter tags, `Service` + `BreadcrumbList` + `FAQPage` JSON-LD, and a share image generated at build (`src/lib/og.tsx`, Schibsted Grotesk WOFF in `src/assets/fonts`, OFL).
+- `SHOW_SERVICE_PAGES` on: header nav is Services (dropdown) · About · Contact, with the services as a group in the mobile menu; the section dot runs on the homepage only. Footer Services column, "About {service}" links and an "About our AI work" link point to the pages.
+- Sitemap lists the five pages; `/services` redirects to `/#services`.
+- Owner FAQ answers (28 Nov 2026): AI page adds languages and data FAQs and says frontier or open-source models depending on the job; software page adds M-Pesa (also in API integrations) and code-ownership FAQs; cloud page adds a data-hosting FAQ; the after-launch answer now covers the support period, maintenance fee and change requests. Approved mission and vision added as `MISSION` / `VISION` for `/about`.
+- Owner facts (28 Nov 2026): cloud page names AWS, Microsoft Azure and Google Cloud (approach, description, new FAQ); AI page names Anthropic's Claude and OpenAI, covers simple chatbots to RAG assistants and multimodal agents (new "AI agents" offering, new FAQ); founded 2025 (About section, Organization `foundingDate`).
+- Service pages: the approach section and the process steps are now one section (owner): the page's approach title, two paragraphs, then the four step cards, on one even surface background (no partial colour band; owner). Approach text trimmed to two paragraphs per page, dropping lines that repeated the steps or What's Included.
+- Homepage service cards: "Learn more" outline buttons replace the "About {service}" text links (owner). New `.cb-btn--outline` secondary style, so the filled "Book a consultation" stays the only primary button.
+- Google Business Profile linked from the contact section and the JSON-LD (`hasMap`, `sameAs`).
+
 ## 2026-11-26: SEO round, release 1 (branch `seo`)
 
 - Added the Nov 2026 SEO audit as `.agents/seo-audit-2026-11.md` and folded its decisions into spec 9.0; owner tasks O1–O14 are in the tracker.

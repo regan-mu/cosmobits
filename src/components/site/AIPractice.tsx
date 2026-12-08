@@ -1,5 +1,5 @@
 import { Bot, CheckCircle2, Cpu, Eye, FileText, LineChart, Workflow, type LucideIcon } from 'lucide-react';
-import { AI_CAPABILITIES } from '@/content/site';
+import { AI_CAPABILITIES, AI_SERVICE } from '@/content/site';
 import { FLAGS } from '@/lib/flags';
 import BookingLink from './BookingLink';
 import Reveal from './Reveal';
@@ -67,6 +67,11 @@ export default function AIPractice() {
 
         <Reveal className="mt-12 flex flex-col items-center gap-3 text-center">
           <BookingLink className="cb-btn cb-btn--lg" />
+          {FLAGS.SHOW_SERVICE_PAGES && (
+            <a href={AI_SERVICE.href} className="cb-link mt-2 font-medium">
+              About our AI work
+            </a>
+          )}
           {FLAGS.SHOW_DATA_HANDLING && (
             <a href="#data" className="cb-link mt-2">
               How we handle your data

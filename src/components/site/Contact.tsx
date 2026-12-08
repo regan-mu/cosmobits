@@ -35,17 +35,28 @@ const PILL =
  * screen-reader order match the visual order at every width (as on the old
  * site, the details sit above the form on mobile).
  */
-export default function Contact() {
+export default function Contact({ page = false }: { page?: boolean }) {
   const { address } = CONTACT;
+  // On /contact the section is the page: an H1, and every heading below it one level up
+  const Heading = page ? 'h1' : 'h2';
+  const H3 = page ? 'h2' : 'h3';
+  const H4 = page ? 'h3' : 'h4';
 
   return (
-    <section id="contact" aria-labelledby="contact-heading" className="cb-section relative isolate overflow-hidden">
-      <Arc className="-bottom-[440px] -left-[440px] h-[640px] w-[640px] lg:-bottom-[640px] lg:-left-[620px] lg:h-[1000px] lg:w-[1000px]" />
+    <section
+      id="contact"
+      aria-labelledby="contact-heading"
+      className={`cb-section relative isolate overflow-hidden${page ? ' cb-page-top' : ''}`}
+    >
+      {/* Calm on the contact page: no arc or halo there (spec 6.3) */}
+      {!page && (
+        <Arc className="-bottom-[440px] -left-[440px] h-[640px] w-[640px] lg:-bottom-[640px] lg:-left-[620px] lg:h-[1000px] lg:w-[1000px]" />
+      )}
       <div className="cb-container">
         <Reveal as="header" className="cb-section-header">
-          <h2 id="contact-heading" className="cb-h2">
-            Get in Touch
-          </h2>
+          <Heading id="contact-heading" className={page ? 'cb-display' : 'cb-h2'}>
+            {page ? 'Contact CosmoBits' : 'Get in Touch'}
+          </Heading>
           {/* Wider than other section intros (owner): fits on one line on desktop */}
           <p className="cb-lead text-balance" style={{ maxWidth: '52rem' }}>
             Tell us about your project or ask us a question. We&apos;ll reply {CONTACT.replyTime}.
@@ -56,14 +67,14 @@ export default function Contact() {
 
           <Reveal from="left" delay={100} className="space-y-6 lg:col-span-5">
             <div className="rounded-xl border border-cb-border bg-cb-surface p-5 sm:p-6 lg:p-8">
-              <h3 className="cb-h4 text-cb-text">Contact Information</h3>
+              <H3 className="cb-h4 text-cb-text">Contact Information</H3>
               {/* Each item is as tall as its 48px icon tile: a title and one smaller line, as on the previous site */}
               <ul className="mt-6 space-y-5">
                 <li className={ITEM}>
                   <IconTile icon={MapPin} />
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-baseline gap-x-3">
-                      <h4 className={TITLE}>Visit Us</h4>
+                      <H4 className={TITLE}>Visit Us</H4>
                       <a
                         href={CONTACT.mapsUrl}
                         target="_blank"
@@ -82,7 +93,7 @@ export default function Contact() {
                 <li className={ITEM}>
                   <IconTile icon={Phone} />
                   <div className="min-w-0">
-                    <h4 className={TITLE}>Call Us</h4>
+                    <H4 className={TITLE}>Call Us</H4>
                     <a href={`tel:${CONTACT.phoneE164}`} className={`${DETAIL} ${HIT} block hover:text-cb-text`}>
                       {CONTACT.phoneDisplay}
                     </a>
@@ -91,7 +102,7 @@ export default function Contact() {
                 <li className={ITEM}>
                   <IconTile icon={Mail} />
                   <div className="min-w-0">
-                    <h4 className={TITLE}>Email Us</h4>
+                    <H4 className={TITLE}>Email Us</H4>
                     <a href={`mailto:${CONTACT.email}`} className={`${DETAIL} ${HIT} block hover:text-cb-text`}>
                       {CONTACT.email}
                     </a>
@@ -100,7 +111,7 @@ export default function Contact() {
                 <li className={ITEM}>
                   <IconTile icon={Clock} />
                   <div className="min-w-0">
-                    <h4 className={TITLE}>Working Hours</h4>
+                    <H4 className={TITLE}>Working Hours</H4>
                     <p className={DETAIL}>
                       {CONTACT.hours.map((h) => `${h.days} ${shortHours(h.time)}`).join(', ')}
                     </p>
@@ -110,7 +121,7 @@ export default function Contact() {
             </div>
 
             <div className="rounded-xl border border-cb-border bg-cb-surface p-5 sm:p-6 lg:p-8">
-              <h3 className="cb-h4 text-cb-text">Quick Connect</h3>
+              <H3 className="cb-h4 text-cb-text">Quick Connect</H3>
               <div className="mt-4 flex flex-wrap gap-3">
                 <a href={`mailto:${CONTACT.email}`} className={PILL}>
                   <Mail size={16} aria-hidden="true" />
@@ -140,7 +151,7 @@ export default function Contact() {
 
             {SOCIALS.length > 0 && (
               <div className="rounded-xl border border-cb-border bg-cb-surface p-5 sm:p-6 lg:p-8">
-                <h3 className="cb-h4 text-cb-text">Follow Us</h3>
+                <H3 className="cb-h4 text-cb-text">Follow Us</H3>
                 <ul className="mt-4 flex flex-wrap gap-3">
                   {SOCIALS.map(({ key, label, href, Icon }) => (
                     <li key={key}>
@@ -158,7 +169,7 @@ export default function Contact() {
 
           <Reveal from="right" delay={200} className="lg:col-span-7">
             <RecaptchaProvider>
-              <ContactForm />
+              <ContactForm titleAs={H3} />
             </RecaptchaProvider>
           </Reveal>
         </div>

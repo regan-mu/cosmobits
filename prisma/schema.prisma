@@ -32,9 +32,9 @@ model User {
   role          UserRole  @default(USER)
   accounts      Account[]
   sessions      Session[]
-  
-  createdAt     DateTime  @default(now())
-  updatedAt     DateTime  @updatedAt
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
 
 model Account {
@@ -50,9 +50,9 @@ model Account {
   scope             String?
   id_token          String?
   session_state     String?
-  
+
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
-  
+
   @@unique([provider, providerAccountId])
 }
 
@@ -68,7 +68,7 @@ model VerificationToken {
   identifier String
   token      String   @unique
   expires    DateTime
-  
+
   @@unique([identifier, token])
 }
 
@@ -76,10 +76,10 @@ model VerificationToken {
 model AllowedAdmin {
   id        String   @id @default(cuid())
   email     String   @unique
-  name      String?  // Optional display name
-  addedBy   String?  // Who added this admin
+  name      String? // Optional display name
+  addedBy   String? // Who added this admin
   createdAt DateTime @default(now())
-  
+
   @@index([email])
 }
 
@@ -96,28 +96,28 @@ enum LeadStatus {
 
 // Contact form submission / Lead
 model ContactSubmission {
-  id        String   @id @default(cuid())
-  name      String
-  email     String
-  company   String?
-  phone     String?
-  service   String
-  message   String
-  
+  id      String  @id @default(cuid())
+  name    String
+  email   String
+  company String?
+  phone   String?
+  service String
+  message String
+
   // Email delivery status
-  emailSent        Boolean  @default(false)
-  emailError       String?
-  
+  emailSent  Boolean @default(false)
+  emailError String?
+
   // Current status
-  currentStatus    LeadStatus @default(POTENTIAL_LEAD)
-  
+  currentStatus LeadStatus @default(POTENTIAL_LEAD)
+
   // Timestamps
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
-  
+
   // Relationship to status history
   statusHistory StatusUpdate[]
-  
+
   @@index([email])
   @@index([currentStatus])
   @@index([createdAt])
@@ -126,26 +126,155 @@ model ContactSubmission {
 
 // Status update history with comments
 model StatusUpdate {
-  id        String     @id @default(cuid())
-  status    LeadStatus
-  comment   String?
-  
+  id      String     @id @default(cuid())
+  status  LeadStatus
+  comment String?
+
   // Email data (when an email was sent with this update)
   emailSubject String?
   emailBody    String?
-  
+
   // Who made the update
   updatedBy String?
-  
+
   // Timestamps
   createdAt DateTime @default(now())
-  
+
   // Relationship to contact submission
   contactId String
   contact   ContactSubmission @relation(fields: [contactId], references: [id], onDelete: Cascade)
-  
+
   @@index([contactId])
   @@index([status])
   @@index([createdAt])
 }
 
+// ==================== CAREERS ====================
+
+enum JobStatus {
+  DRAFT
+  OPEN
+  CLOSED
+}
+
+enum EmploymentType {
+  FULL_TIME
+  PART_TIME
+  CONTRACT
+  INTERNSHIP
+}
+
+enum WorkplaceType {
+  ONSITE
+  HYBRID
+  REMOTE
+}
+
+// Why a job stopped taking applications (a passed deadline is also worked out on read)
+enum JobClosedReason {
+  MANUAL
+  DEADLINE
+  CAP_REACHED
+}
+
+enum ApplicationStatus {
+  NEW
+  SHORTLISTED
+  INTERVIEW
+  OFFER
+  HIRED
+  REJECTED
+}
+
+// Job advert, managed in /admin/jobs. Public only while live (src/lib/jobs.ts isLive).
+model JobPost {
+  id             String         @id @default(cuid())
+  slug           String         @unique
+  title          String
+  department     String?
+  location       String         @default("Nairobi, Kenya")
+  officeAddress  String?
+  workplaceType  WorkplaceType  @default(ONSITE)
+  employmentType EmploymentType @default(FULL_TIME)
+
+  startDate    DateTime?
+  duration     String? // free text, e.g. "2–3 months"
+  compensation String? // display text, e.g. "Monthly stipend"
+  salaryMin    Int? // KES per month; only these feed JobPosting.baseSalary
+  salaryMax    Int?
+
+  summary     String // plain text for the listing and meta description
+  description String // sanitised HTML
+
+  askGithub   Boolean @default(false)
+  askLinkedin Boolean @default(false)
+
+  status          JobStatus        @default(DRAFT)
+  maxApplications Int?
+  closesAt        DateTime?
+  closedReason    JobClosedReason?
+  publishedAt     DateTime?
+  createdBy       String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  applications JobApplication[]
+
+  @@index([status])
+  @@index([publishedAt])
+}
+
+model JobApplication {
+  id          String   @id @default(cuid())
+  jobId       String
+  job         JobPost  @relation(fields: [jobId], references: [id], onDelete: Restrict)
+  name        String
+  email       String
+  phone       String
+  githubUrl   String?
+  linkedinUrl String?
+  consentAt   DateTime
+
+  currentStatus ApplicationStatus @default(NEW)
+  emailSent     Boolean           @default(false)
+  emailError    String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  resume        ResumeFile?
+  statusHistory ApplicationStatusUpdate[]
+
+  @@unique([jobId, email])
+  @@index([jobId])
+  @@index([currentStatus])
+  @@index([createdAt])
+}
+
+// CV bytes, kept apart so lists never load them. Only src/lib/resume-storage.ts
+// touches this table; moving to object storage swaps `data` for a storage key.
+model ResumeFile {
+  id            String         @id @default(cuid())
+  applicationId String         @unique
+  application   JobApplication @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  fileName      String
+  mimeType      String
+  size          Int
+  sha256        String
+  data          Bytes
+  createdAt     DateTime       @default(now())
+}
+
+model ApplicationStatusUpdate {
+  id            String            @id @default(cuid())
+  status        ApplicationStatus
+  comment       String?
+  updatedBy     String?
+  createdAt     DateTime          @default(now())
+  applicationId String
+  application   JobApplication    @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+
+  @@index([applicationId])
+  @@index([createdAt])
+}

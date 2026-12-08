@@ -58,7 +58,7 @@ Progress against [ui-rewrite.md](ui-rewrite.md). Tick an item only when its acce
 - [x] 7.6 Responsive: 38vw at 768–1023; hidden below 768px (owner, 27 Sep 2026); nothing overlaps at 360px
 - [~] Block 2 Partners *(built; behind `SHOW_PARTNERS`: needs label and logos with permission)*
 - [x] Block 3 What we do + `ServicesStack` graphic, 4 service blocks
-- [ ] Block 3 "About {service}" links *(behind `SHOW_SERVICE_PAGES` until PR 4)*
+- [x] Block 3 service links *(on since release 2; "Learn more" outline buttons, owner 27 Nov 2026)*
 - [x] Block 4 AI in practice, compact 2-col list, one CTA
 - [x] Block 5 How We Run Our Projects: 4 numbered step cards on a colour band, highlighted card (owner reference pattern)
 - [ ] Block 5 "Typically …" duration lines *(behind `SHOW_STEP_DURATIONS`)*
@@ -75,7 +75,7 @@ Progress against [ui-rewrite.md](ui-rewrite.md). Tick an item only when its acce
 - [x] Block 11 Footer: previous site's layout rebranded (owner, 27 Sep 2026): brand column with contacts, Services/Company/Resources columns, "Made with ♥ in Nairobi"; no newsletter
 - [x] 7.4 Nav: sticky, 104px (owner), transparent → solid after 16px, sentence-case items, active-section dot (owner), "Book a consultation" button, no "Home"
 - [x] 7.4 Mobile menu: full-height sheet, 48px targets, phone at the bottom, focus trapped, Escape closes
-- [ ] 7.4 Services dropdown *(needs service pages, PR 4)*
+- [x] 7.4 Services dropdown *(release 2, 27 Nov 2026; nav is now Services · About · Contact, the AI link moved into the dropdown)*
 - [~] 8.3 One primary CTA label, "Book a consultation" *(points to `#contact` until the booking URL exists)*
 - [x] 8.2 Banned phrases: none in site copy (`npm run check:content`)
 - [x] 4.2 C9 "Software Outsourcing" renamed to "Software licensing"
@@ -85,20 +85,20 @@ Progress against [ui-rewrite.md](ui-rewrite.md). Tick an item only when its acce
 
 ## PR 4: Pages and SEO (spec 9), later round
 
-- [ ] `/services/ai`, `/services/software-development`, `/services/cloud`, `/services/it-equipment`, `/services/software-licensing` (template in 9.4, 500–900 words each)
+- [~] `/services/ai`, `/services/software-development`, `/services/cloud`, `/services/it-equipment`, `/services/software-licensing` (template in 9.4, 500–900 words each) *(release 2, 27 Nov 2026: built from `src/content/services.ts`; ~650–850 words each. Owner review of the copy pending; deepen once O10 facts arrive)*
 - [ ] `/about` (Mission, Vision, Values from 8.4)
 - [ ] `/security`
-- [ ] `/contact` (with map)
+- [x] `/contact` *(release 3, 28 Nov 2026: homepage contact section as a page, H1 and heading levels shifted, no halo/arc, Maps link to the Google Business Profile instead of an embedded map, `ContactPage` schema, own share image, in the sitemap. Nav and footer "Contact" and the "Book a consultation" fallback now go to `/contact`)*
 - [ ] `/work` and `/work/[slug]` templates (hidden until content)
-- [ ] Per-route metadata, canonical, `Service` + `BreadcrumbList` schema
-- [~] `robots.ts`, `sitemap.ts` *(built 26 Nov 2026, release 1; live once deployed)*
+- [x] Per-route metadata, canonical, `Service` + `BreadcrumbList` + `FAQPage` schema (service pages; `/about`, `/contact` in release 3)
+- [x] `robots.ts`, `sitemap.ts` *(live 26 Nov 2026; service pages added to the sitemap in release 2)*
 - [ ] Release 4: `/blog` (MDX), launch posts (PHP2Shell, Nov 2026 patch roundup, GIZ *AI Made in Africa*), The AI Brief template (spec 9.0)
-- [ ] Byline title for Regan Muthomi *(owner)*
+- [x] Byline title for Regan Muthomi: Founder *(28 Nov 2026)*
 - [x] Organization + ProfessionalService JSON-LD on the homepage
-- [ ] 404 page with the "missing bit" grid (7.6)
-- [ ] Per-service OG image variants
+- [x] 404 page with the "missing bit" grid (7.6) *(release 3, 28 Nov 2026: `src/app/not-found.tsx` inside the shared `SiteShell`; real 404 status, noindex, links home, to contact and to the five services)*
+- [x] Per-service OG image variants (`src/lib/og.tsx`, generated at build)
 - [ ] Redirects for any old anchors linked externally
-- [ ] Turn on `SHOW_SERVICE_PAGES` (service block links + nav dropdown + footer links to pages)
+- [x] Turn on `SHOW_SERVICE_PAGES` (service block links + nav dropdown + footer links to pages; "About our AI work" link in the AI block; `/services` redirects to `/#services`)
 
 ## SEO audit: owner tasks (off-site, from the Nov 2026 audit)
 
@@ -133,6 +133,18 @@ These items come from [`seo-audit-2026-11.md`](seo-audit-2026-11.md) and can't b
 **After the blog and service pages are live**
 - [ ] O12. Pitch the AI Made in Africa piece to TechCabal, Techweez and Business Daily; join Kenya ICT associations that publish member directories.
 - [ ] O13. Connect Ahrefs or Semrush; re-run the audit with real ranking data around **24 Feb 2027** (90 days after 26 Nov 2026).
+
+## Careers (spec 9.4a, branch `careers`, 8 Dec 2026)
+
+- [x] Tables (`JobPost`, `JobApplication`, `ResumeFile`, `ApplicationStatusUpdate`); migration `20261208200000_add_careers` applied to Neon.
+- [x] `/careers`, `/careers/<slug>` with `JobPosting`, apply form, `/api/careers/apply`, emails.
+- [x] Admin: Jobs (create, edit, open, close, delete when empty) and Applications (filters, CV download, status history).
+- [x] Jobs leave the site when closed, full or past their closing date.
+- [x] AI Engineering Intern seeded as a **draft** (`scripts/seed-ai-intern.mjs`).
+- [ ] **Owner:** in `/admin/jobs`, review the AI Engineering Intern draft, set its closing date (the advert said "close on `<deadline>`"), and set it to Open.
+- [ ] **Owner:** the privacy policy must cover applicant data: what's collected (name, email, phone, links, CV), why (to assess the application), how long it's kept (suggest 12 months, then deleted), and how to ask for deletion. The apply form links to `/privacy` and says deletion requests go to hello@cosmobits.tech.
+- [ ] **Owner, after deploy:** Search Console → URL Inspection → request indexing for `/careers` and each live job.
+- [ ] Later: move CVs to object storage (S3 or Vercel Blob) when volume grows; only `src/lib/resume-storage.ts` changes.
 
 ## PR 5: Quality pass (spec 10), later round
 
@@ -183,20 +195,20 @@ Each item says where the value goes once you have it. Filling a value in and fli
 - [ ] 4. Is there a real newsletter list? *(form removed for now)*
 - [x] 5. Hero H1: option A (as in the approved mockup)
 - [ ] 6. Partners: label ("Partners" / "Clients" / "Some of the teams we work with"), logo files and permission → `PARTNERS` in `src/content/site.ts`, then `SHOW_PARTNERS`
-- [ ] 7. Cloud providers and regions you work on; tools (Terraform, Kubernetes, …); any partner status or certifications; hardware brands supplied → service copy in `src/content/site.ts`
-- [ ] 8. AI languages supported (English / Swahili?) → chatbot line in `AI_CAPABILITIES`
-- [ ] 9. Step durations, pricing model, demo cadence, support terms/SLA, code ownership → `PROCESS_STEPS`, then `SHOW_STEP_DURATIONS` / `SHOW_CODE_OWNERSHIP`
-- [ ] 10. Confirm each data-handling commitment (DPAs, residency, access, training use, encryption/logging) → `DATA_COMMITMENTS`, then `SHOW_DATA_HANDLING`
+- [~] 7. *(28 Nov 2026: AWS, Microsoft Azure and Google Cloud, on the cloud page and FAQ. No partnerships or certifications yet (owner is working on them; don't mention). Still open: regions, tools, hardware brands)* Cloud providers and regions you work on; tools (Terraform, Kubernetes, …); any partner status or certifications; hardware brands supplied → service copy in `src/content/site.ts`
+- [~] 8. *(28 Nov 2026: models are Anthropic's Claude and OpenAI; range from simple chatbots to RAG assistants and multimodal agents, on the AI page. Languages: mostly English, not limited to it (AI FAQ))* AI languages supported (English / Swahili?) → chatbot line in `AI_CAPABILITIES`
+- [~] 9. *(28 Nov 2026: pricing depends on each service and the scope of work, as the FAQs already say. Support: a support period after launch, then an agreed maintenance fee; new features and out-of-scope work are change requests (AFTER_LAUNCH in services.ts). Code ownership: set by the contract; handed over when agreed, kept by CosmoBits for its own SaaS products (software FAQ). Durations depend on scope. Keep `SHOW_CODE_OWNERSHIP` off: "You own the code" isn't true for every contract. Still open: demo cadence)* Step durations, pricing model, demo cadence, support terms/SLA, code ownership → `PROCESS_STEPS`, then `SHOW_STEP_DURATIONS` / `SHOW_CODE_OWNERSHIP`
+- [~] 10. *(28 Nov 2026: hosting is the client's choice (own servers or chosen cloud provider), driven by their data policies, CosmoBits recommends; data may be used to retrain the client's model when the product needs it. On the AI and cloud FAQs. The homepage block's wording (DPAs, access control, training use) is still unconfirmed, so `SHOW_DATA_HANDLING` stays off)* Confirm each data-handling commitment (DPAs, residency, access, training use, encryption/logging) → `DATA_COMMITMENTS`, then `SHOW_DATA_HANDLING`
 - [ ] 11. First case study → `src/content/work.ts` (section shows when one is `published: true`)
-- [ ] 12. Founding year, client types, team/founder sentence → `ABOUT` in `src/content/site.ts`
+- [~] 12. *(28 Nov 2026: founded 2025, in `ABOUT.foundedYear` and the Organization schema. Still open: client types, team sentence)* Founding year, client types, team/founder sentence → `ABOUT` in `src/content/site.ts`
 - [ ] 13. Photos per the brief (7.8) → `SHOW_ABOUT_PHOTO`
 - [ ] 14. Real stats: years, projects, clients, countries → `STATS`, then `SHOW_STATS`
 - [ ] 15. Reply time: "24 hours" (current) or "one working day"? → `CONTACT.replyTime`
 - [ ] 16. Company profile PDF (registration, KRA PIN, tax compliance, directors, references) → `public/cosmobits-company-profile.pdf`, then `SHOW_COMPANY_PROFILE`
 - [ ] 17. Booking link (Google Calendar appointment schedule or Calendly) → `CONTACT.bookingUrl`
 - [ ] 18. British or US spelling *(built with British: "licences", "enquiry")*
-- [ ] 19. Approve rewritten Mission and Vision *(for `/about`, PR 4)*
+- [x] 19. *(28 Nov 2026: approved; `MISSION` / `VISION` in `src/content/site.ts`)* Approve rewritten Mission and Vision *(for `/about`, PR 4)*
 - [ ] 20. Legal review of `/privacy` and `/terms`; ODPC registration status *(ask the reviewer whether the privacy notice must mention the right to complain to the ODPC; that sentence was removed at the owner's request, 27 Sep 2026)*
-- [ ] 21. FAQ answers per service *(PR 4)*
+- [x] 21. FAQ answers per service *(28 Nov 2026: languages, code ownership, M-Pesa, support, data hosting answered; IT-equipment brands and licensing partner status left out by the owner; timelines depend on scope)*
 - [ ] 22. Uni Sans licence decision. The demo font files in `public/FONTS/` are publicly downloadable from the site; consider removing them.
 - [ ] 23. Confirm the block mark is the current logo; replace the old mark in `favicon.ico` and the missing `android-chrome-*.png` icons referenced by `site.webmanifest`

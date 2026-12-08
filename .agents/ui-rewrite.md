@@ -1047,11 +1047,11 @@ we are passionate about, one-stop shop
 |---|---|---|---|
 | Primary (the one action) | **Book a consultation** | Booking page: a Google Calendar appointment schedule or Calendly link `{{OWNER: booking URL}}`, opening in a new tab; fallback `/contact` | Nav button, hero, AI block, end of every service page |
 | Secondary | See our services | `#services` | Hero only |
-| Contextual | About {service} | Service page | Service blocks |
+| Contextual | Learn more (outline button; screen readers hear "Learn more about {service}") (owner, 27 Nov 2026; was "About {service}") | Service page | Service blocks |
 | Form submit | Send message | none | Contact form |
 | Direct | Call +254 119 699 617 · Email hello@cosmobits.tech · WhatsApp | `tel:` / `mailto:` / `wa.me` | Contact, footer |
 
-Retire these labels: Get Started, Get in Touch (as a button), Start Your Project, Book a Free Consultation, Schedule a Consultation, Schedule a Call, Explore Our Services, Learn More.
+Retire these labels: Get Started, Get in Touch (as a button), Start Your Project, Book a Free Consultation, Schedule a Consultation, Schedule a Call, Explore Our Services. ("Learn more" is back for the homepage service cards only, owner 27 Nov 2026.)
 
 ### 8.4 Before / after for headings and intros not already covered in Section 7
 
@@ -1066,8 +1066,8 @@ Retire these labels: Get Started, Get in Touch (as a button), Start Your Project
 | Final CTA | Let's Talk About Your Next Project / Join the growing number of businesses leveraging AI… | Tell Us What You're Working On. |
 | Contact intro | Ready to transform your business with AI and cutting-edge technology? Get in touch with our team of experts today. | Remove; the heading "Contact" and the form are enough. |
 | Footer blurb | Empowering businesses across Africa with innovative AI solutions and cutting-edge technology. Your trusted partner for digital transformation. | Use the brandline (tagline) only. |
-| Mission (move to /about) | To deliver comprehensive technology solutions … bridges the digital divide while maintaining the highest standards of innovation and service excellence. | "To give African businesses the AI, software and infrastructure they need to compete, built properly and supported after launch." `{{OWNER: approve or edit}}` |
-| Vision (move to /about) | To become the premier AI and technology partner … | "A business in Nairobi, Kampala or Kigali should be able to get world-standard technology work done without leaving the region." `{{OWNER: approve; adjust cities to where you actually operate}}` |
+| Mission (move to /about) | To deliver comprehensive technology solutions … bridges the digital divide while maintaining the highest standards of innovation and service excellence. | "To give African businesses the AI, software and infrastructure they need to compete, built properly and supported after launch." **Approved by the owner, 28 Nov 2026** (`MISSION` in `src/content/site.ts`). |
+| Vision (move to /about) | To become the premier AI and technology partner … | "A future where any business in Africa, whatever its size, can get AI and technology work done to a global standard without leaving the continent." **Approved by the owner, 28 Nov 2026** (`VISION` in `src/content/site.ts`; the city-specific draft was dropped). |
 
 ---
 
@@ -1083,6 +1083,7 @@ Decisions:
 - **URLs:** service pages stay at `/services/<slug>` (9.4), not the audit's flat `/ai-solutions` style.
 - **Releases (branch `seo`):** (1) `robots.ts` + `sitemap.ts`; (2) the five service pages together, 700–1,000 words each, `Service` + `BreadcrumbList` + `FAQPage` schema, per-route generated OG images, nav "Services ▾ · About · Blog · Contact · [Book a consultation]", footer Services + Company columns, `SHOW_SERVICE_PAGES` on, LCP fix if the homepage fails it; (3) `/about` (with the owner's bio and "Interviewed for GIZ's *AI Made in Africa* report (2026)"), `/contact` (form reused, NAP, hours, Maps link, no embedded map; "Book a consultation" falls back to it), 404; (4) the blog.
 - **Copy:** unconfirmed facts are left out, never placeholders (`check:content`).
+- **Service page layout (owner, 27 Nov 2026):** the approach text and the process steps are one section, titled with the page's approach heading (e.g. "How We Approach AI Projects"), two paragraphs, then the step cards. The homepage keeps its standalone "How We Run Our Projects".
 - **Blog:** MDX files in the repo at `/blog/<slug>`, one `category` per post (Advisories / Guides / News) shown as a label, no category pages until ~10 posts. Byline Regan Muthomi with title and two-line bio; `BlogPosting` schema with a `Person` author. Generated OG image per post.
 - **Launch posts:** a PHP2Shell explainer; a November 2026 patch roundup (CVE table as HTML, every ID and version checked against NVD/vendors, "Status as of" date); a commentary on GIZ's *AI Made in Africa* report (CC BY 4.0, credited and linked), built around CosmoBits' quote on the open-source trade-off (p. 66). CosmoBits is framed as building AI broadly, with credit scoring as the project discussed.
 - **Series: "The AI Brief"**, weekly, URL `/blog/ai-brief-YYYY-MM-DD`: 3–5 items, each with what happened (primary source linked), what it enables, and what it means for a Kenyan business; one takeaway and the consultation CTA; 600–900 words. Claude drafts, the owner edits and approves. If weekly slips, drop to fortnightly. Security advisories only when something critical lands.
@@ -1200,6 +1201,17 @@ Service page template (same layout for all five):
 7. CTA band: "Book a consultation".
 
 Aim for 500–900 words of genuinely useful content per service page. Thin 150-word pages won't rank.
+
+### 9.4a Careers (added 8 Dec 2026, owner)
+
+- **Pages.** `/careers` lists live jobs. `/careers/<slug>` shows one advert: a facts line built from the job's fields, the description, and an apply form. Both pages carry `JobPosting` structured data plus `BreadcrumbList` data (no visible breadcrumb trail, owner 8 Dec 2026). "Careers" sits in the footer's Company column and on the 404 page, not in the header. The `SHOW_CAREERS` flag controls it.
+- **Who manages adverts.** Admins, in `/admin/jobs`. Applications are in `/admin/applications`, with CV download and status history.
+- **A job is live only while all of these hold:** its status is OPEN, its closing date (if set) hasn't passed, and it has fewer applications than its cap (if set). Once a job stops being live, it leaves the list and the sitemap, and its URL returns 404 (owner). Rules: `isLive` in `src/lib/jobs.ts`.
+  - The application that fills the cap closes the job straight away. A database lock stops two applications arriving together from both being "the last one".
+  - Deadlines are enforced on every application. The cached pages refresh at least every 5 minutes.
+- **Apply form.** Name, email, phone and a CV are required. GitHub and LinkedIn fields are switched on or off per job, and are optional for applicants when shown. A consent checkbox is also required (Kenya Data Protection Act). The form has the same reCAPTCHA v3 and honeypot as the contact form. One application per email per job.
+- **CVs are stored in Postgres for now.** They go in the `ResumeFile` table, which only `src/lib/resume-storage.ts` touches, so moving to object storage later changes one file. Limits: up to 4 MB, and PDF, DOC or DOCX only, checked from the file's first bytes. Admins get them as downloads only.
+- **Emails.** The applicant gets a confirmation; `CONTACT_EMAIL` gets a notice linking to the application in the admin (no attachment).
 
 ### 9.5 Legal pages
 

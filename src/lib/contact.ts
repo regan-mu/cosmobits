@@ -19,7 +19,8 @@ export const CONTACT = {
     city: 'Nairobi',
     country: 'Kenya',
   },
-  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=APA+Arcade+Hurlingham+Nairobi',
+  /** Google Business Profile share link (added 26 Nov 2026); opens the profile in Search/Maps */
+  mapsUrl: 'https://share.google/4O6cfCLQNI1sQpztf',
   hours: [
     { days: 'Mon–Fri', time: '8:00–18:00' },
     { days: 'Sat', time: '9:00–13:00' },
@@ -33,9 +34,9 @@ export const CONTACT = {
 
 export const TAGLINE = 'Intelligent Solutions, Lasting Impact.';
 
-/** Where "Book a consultation" goes: the booking page once it exists, else the contact section. */
+/** Where "Book a consultation" goes: the booking page once it exists, else /contact (spec 9.0). */
 export const BOOKING = CONTACT.bookingUrl
   ? { href: CONTACT.bookingUrl, external: true }
-  : { href: '/#contact', external: false };
+  : { href: '/contact', external: false };
 
 export const whatsappUrl = (e164: string) => `https://wa.me/${e164.replace(/\D/g, '')}`;
