@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { ArrowUpRight, CheckCircle2, ChevronDown } from "lucide-react";
 import { SERVICE_PAGES, type ServicePageContent } from "@/content/services";
 import { BUSINESS_ID, SITE_URL } from "@/lib/seo";
@@ -79,28 +78,9 @@ export default function ServicePage({ page }: { page: ServicePageContent }) {
         <Halo className="cb-page-halo lg:hidden" />
         <div className="cb-container lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] lg:items-center lg:gap-16">
           <div>
-            <nav aria-label="Breadcrumb">
-              <ol className="cb-small flex flex-wrap items-center gap-2 text-cb-muted">
-                <li>
-                  <Link href="/" className="hover:text-cb-text">
-                    Home
-                  </Link>
-                </li>
-                <li aria-hidden="true">/</li>
-                <li>
-                  <Link href="/#services" className="hover:text-cb-text">
-                    Services
-                  </Link>
-                </li>
-                <li aria-hidden="true">/</li>
-                <li aria-current="page" className="text-cb-text">
-                  {page.name}
-                </li>
-              </ol>
-            </nav>
             <h1
               id="page-heading"
-              className="cb-display mt-6 max-w-[22ch] text-balance"
+              className="cb-display max-w-[22ch] text-balance"
             >
               {page.h1}
             </h1>

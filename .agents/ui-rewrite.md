@@ -1204,7 +1204,7 @@ Aim for 500–900 words of genuinely useful content per service page. Thin 150-w
 
 ### 9.4a Careers (added 8 Dec 2026, owner)
 
-- **Pages.** `/careers` lists live jobs. `/careers/<slug>` shows one advert: a facts line built from the job's fields, the description, and an apply form. Both pages carry `JobPosting` structured data plus a breadcrumb. "Careers" sits in the footer's Company column and on the 404 page, not in the header. The `SHOW_CAREERS` flag controls it.
+- **Pages.** `/careers` lists live jobs. `/careers/<slug>` shows one advert: a facts line built from the job's fields, the description, and an apply form. Both pages carry `JobPosting` structured data plus `BreadcrumbList` data (no visible breadcrumb trail, owner 8 Dec 2026). "Careers" sits in the footer's Company column and on the 404 page, not in the header. The `SHOW_CAREERS` flag controls it.
 - **Who manages adverts.** Admins, in `/admin/jobs`. Applications are in `/admin/applications`, with CV download and status history.
 - **A job is live only while all of these hold:** its status is OPEN, its closing date (if set) hasn't passed, and it has fewer applications than its cap (if set). Once a job stops being live, it leaves the list and the sitemap, and its URL returns 404 (owner). Rules: `isLive` in `src/lib/jobs.ts`.
   - The application that fills the cap closes the job straight away. A database lock stops two applications arriving together from both being "the last one".

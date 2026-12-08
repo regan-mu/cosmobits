@@ -4,6 +4,8 @@ One line per change, so the team can review what moved and why. Spec: `.agents/u
 
 ## 2026-12-08: Careers (branch `careers`)
 
+- Visible breadcrumb trails removed from the service, careers and job pages (owner). The `BreadcrumbList` structured data stays, since it only affects how search results show the page's path.
+
 - **Job adverts:** `/careers` and `/careers/<slug>`, managed in the admin under Jobs. Each advert shows its facts (type, workplace, office, dates, pay) and a "first N applications / closes on" line built from its settings, plus `JobPosting` structured data.
 - **Applying:** an apply form with a CV upload (PDF or Word, up to 4 MB) and optional GitHub and LinkedIn fields per job. It has a consent checkbox, reCAPTCHA and a honeypot. Applications, CVs and status history are stored in Postgres, with a confirmation email to the applicant and a notice to the team.
 - **When a job leaves the site:** a job is public only while it's open, before its closing date and under its application cap. When any of those ends, it leaves the list and the sitemap, and its URL returns 404 (owner). The application that fills the cap closes the job.
