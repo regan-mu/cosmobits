@@ -2,6 +2,15 @@
 
 One line per change, so the team can review what moved and why. Spec: `.agents/ui-rewrite.md`. Progress: `.agents/ui-rewrite-tracker.md`.
 
+## 2026-12-08: Careers (branch `careers`)
+
+- **Job adverts:** `/careers` and `/careers/<slug>`, managed in the admin under Jobs. Each advert shows its facts (type, workplace, office, dates, pay) and a "first N applications / closes on" line built from its settings, plus `JobPosting` structured data.
+- **Applying:** an apply form with a CV upload (PDF or Word, up to 4 MB) and optional GitHub and LinkedIn fields per job. It has a consent checkbox, reCAPTCHA and a honeypot. Applications, CVs and status history are stored in Postgres, with a confirmation email to the applicant and a notice to the team.
+- **When a job leaves the site:** a job is public only while it's open, before its closing date and under its application cap. When any of those ends, it leaves the list and the sitemap, and its URL returns 404 (owner). The application that fills the cap closes the job.
+- **Admin:** Jobs (create, edit, open/close) and Applications (filter by job and status, download the CV, change status with comments). The rich-text editor gained optional heading buttons for adverts.
+- **Footer and 404 page:** "Careers" link in the footer and on the 404 page.
+- **First advert:** AI Engineering Intern added as a draft, waiting for a closing date.
+
 ## 2026-12-08: SEO round: service page hero illustrations (branch `seo`)
 
 - Each service page hero now has its own illustration on the right from 1024px (`ServiceHeroArt`), drawn from the parts of the "What we do" graphic: AI (glass model layer with a node network and a chat exchange), software (browser with code and a phone), cloud (an environment of instances on a network), IT equipment (server rack with the logo's cut corner and a laptop), licensing (a licence with a seal and a key). Decorative SVG, aria-hidden, hidden on smaller screens like the homepage hero graphic. The page's one halo now sits behind the illustration. Requested by the owner because the right half of the hero was empty.

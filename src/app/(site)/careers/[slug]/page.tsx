@@ -154,7 +154,7 @@ export default async function JobPage({ params }: Props) {
         </div>
       </section>
 
-      <section aria-label="About the role" className="cb-section pt-4 lg:pt-6">
+      <section aria-label="About the role" className="pb-[clamp(4rem,3rem+4vw,7.5rem)]">
         <div className="cb-container">
           {/* Sanitised on save in the admin API (sanitizeDescription) */}
           <div className={PROSE} dangerouslySetInnerHTML={{ __html: job.description }} />

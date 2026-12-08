@@ -1202,6 +1202,17 @@ Service page template (same layout for all five):
 
 Aim for 500–900 words of genuinely useful content per service page. Thin 150-word pages won't rank.
 
+### 9.4a Careers (added 8 Dec 2026, owner)
+
+- **Pages.** `/careers` lists live jobs. `/careers/<slug>` shows one advert: a facts line built from the job's fields, the description, and an apply form. Both pages carry `JobPosting` structured data plus a breadcrumb. "Careers" sits in the footer's Company column and on the 404 page, not in the header. The `SHOW_CAREERS` flag controls it.
+- **Who manages adverts.** Admins, in `/admin/jobs`. Applications are in `/admin/applications`, with CV download and status history.
+- **A job is live only while all of these hold:** its status is OPEN, its closing date (if set) hasn't passed, and it has fewer applications than its cap (if set). Once a job stops being live, it leaves the list and the sitemap, and its URL returns 404 (owner). Rules: `isLive` in `src/lib/jobs.ts`.
+  - The application that fills the cap closes the job straight away. A database lock stops two applications arriving together from both being "the last one".
+  - Deadlines are enforced on every application. The cached pages refresh at least every 5 minutes.
+- **Apply form.** Name, email, phone and a CV are required. GitHub and LinkedIn fields are switched on or off per job, and are optional for applicants when shown. A consent checkbox is also required (Kenya Data Protection Act). The form has the same reCAPTCHA v3 and honeypot as the contact form. One application per email per job.
+- **CVs are stored in Postgres for now.** They go in the `ResumeFile` table, which only `src/lib/resume-storage.ts` touches, so moving to object storage later changes one file. Limits: up to 4 MB, and PDF, DOC or DOCX only, checked from the file's first bytes. Admins get them as downloads only.
+- **Emails.** The applicant gets a confirmation; `CONTACT_EMAIL` gets a notice linking to the application in the admin (no attachment).
+
 ### 9.5 Legal pages
 
 - **`/privacy`:** what the contact form collects, why, how long it's kept, who can access it, how to request deletion, and the contact for data requests.

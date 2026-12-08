@@ -134,6 +134,18 @@ These items come from [`seo-audit-2026-11.md`](seo-audit-2026-11.md) and can't b
 - [ ] O12. Pitch the AI Made in Africa piece to TechCabal, Techweez and Business Daily; join Kenya ICT associations that publish member directories.
 - [ ] O13. Connect Ahrefs or Semrush; re-run the audit with real ranking data around **24 Feb 2027** (90 days after 26 Nov 2026).
 
+## Careers (spec 9.4a, branch `careers`, 8 Dec 2026)
+
+- [x] Tables (`JobPost`, `JobApplication`, `ResumeFile`, `ApplicationStatusUpdate`); migration `20261208200000_add_careers` applied to Neon.
+- [x] `/careers`, `/careers/<slug>` with `JobPosting`, apply form, `/api/careers/apply`, emails.
+- [x] Admin: Jobs (create, edit, open, close, delete when empty) and Applications (filters, CV download, status history).
+- [x] Jobs leave the site when closed, full or past their closing date.
+- [x] AI Engineering Intern seeded as a **draft** (`scripts/seed-ai-intern.mjs`).
+- [ ] **Owner:** in `/admin/jobs`, review the AI Engineering Intern draft, set its closing date (the advert said "close on `<deadline>`"), and set it to Open.
+- [ ] **Owner:** the privacy policy must cover applicant data: what's collected (name, email, phone, links, CV), why (to assess the application), how long it's kept (suggest 12 months, then deleted), and how to ask for deletion. The apply form links to `/privacy` and says deletion requests go to hello@cosmobits.tech.
+- [ ] **Owner, after deploy:** Search Console → URL Inspection → request indexing for `/careers` and each live job.
+- [ ] Later: move CVs to object storage (S3 or Vercel Blob) when volume grows; only `src/lib/resume-storage.ts` changes.
+
 ## PR 5: Quality pass (spec 10), later round
 
 - [x] Playwright responsive audit, 27 Sep 2026: `/`, `/privacy`, `/terms` at 320, 360, 390, 414, 768, 1024, 1280, 1440, 1920 on a production build. No horizontal scroll or overflow, all scroll-in content shows, touch targets ≥44px on mobile (inline text links excepted), one H1, no heading skips, no duplicate IDs or broken anchors, no console errors
