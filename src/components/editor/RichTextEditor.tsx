@@ -15,6 +15,8 @@ import {
   Quote,
   Undo,
   Redo,
+  Heading2,
+  Heading3,
 } from 'lucide-react';
 import { useCallback } from 'react';
 import { Button } from '@/components/ui/button';
@@ -23,16 +25,23 @@ interface RichTextEditorProps {
   value: string;
   onChange: (html: string) => void;
   placeholder?: string;
+  /** Show H2/H3 buttons (job adverts); emails leave them off */
+  headings?: boolean;
 }
 
 export default function RichTextEditor({
   value,
   onChange,
   placeholder = 'Write your message...',
+  headings = false,
 }: RichTextEditorProps) {
   const editor = useEditor({
     extensions: [
       StarterKit.configure({
+        heading: {
+          levels: [2, 3],
+          HTMLAttributes: { class: 'font-semibold text-primary-dark mt-4 mb-2' },
+        },
         bulletList: {
           HTMLAttributes: {
             class: 'list-disc ml-4',
@@ -95,6 +104,31 @@ export default function RichTextEditor({
     <div className="rounded-lg border border-gray-200 overflow-hidden focus-within:ring-2 focus-within:ring-accent focus-within:border-accent">
       {/* Toolbar */}
       <div className="flex flex-wrap gap-1 p-2 border-b border-gray-200 bg-gray-50">
+        {headings && (
+          <>
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              aria-label="Heading"
+              onClick={() => editor.chain().focus().toggleHeading({ level: 2 }).run()}
+              className={editor.isActive('heading', { level: 2 }) ? 'bg-gray-200' : ''}
+            >
+              <Heading2 className="h-4 w-4" />
+            </Button>
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              aria-label="Subheading"
+              onClick={() => editor.chain().focus().toggleHeading({ level: 3 }).run()}
+              className={editor.isActive('heading', { level: 3 }) ? 'bg-gray-200' : ''}
+            >
+              <Heading3 className="h-4 w-4" />
+            </Button>
+            <div className="w-px h-6 bg-gray-300 mx-1 self-center" />
+          </>
+        )}
         <Button
           type="button"
           variant="ghost"
