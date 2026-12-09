@@ -35,10 +35,12 @@ describe('templates', () => {
     expect(templateFor('HIRED', ctx)).toBeNull();
   });
 
-  it('can send a rejection as written, but not an offer or interview until the blanks are filled', () => {
-    expect(unfilledBlanks(templateFor('REJECTED', ctx)!.body)).toEqual([]);
+  it('can send shortlist, interview and rejection as written; the offer needs its blanks filled', () => {
+    for (const status of ['SHORTLISTED', 'INTERVIEW', 'REJECTED'] as const) {
+      const draft = templateFor(status, ctx)!;
+      expect(unfilledBlanks(draft.subject + draft.body)).toEqual([]);
+    }
     expect(unfilledBlanks(templateFor('OFFER', ctx)!.body)).toContain('amount');
-    expect(unfilledBlanks(templateFor('INTERVIEW', ctx)!.body).length).toBeGreaterThan(0);
   });
 
   it('words the rejection differently after an interview', () => {

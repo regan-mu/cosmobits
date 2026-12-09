@@ -4,7 +4,8 @@
  *
  * Two kinds of blanks:
  * - {{token}}  filled automatically, per applicant, at send time
- * - [[blank]]  the admin must replace before sending (the API refuses otherwise)
+ * - [[blank]]  the admin must replace before sending (the API refuses otherwise).
+ *               Only the offer has these: everything else can go out as written (owner).
  *
  * Tone: plain, warm, specific; no stock phrases (spec 8). Nothing promised that
  * the owner hasn't confirmed: retention periods, timelines and pay are blanks.
@@ -53,7 +54,7 @@ export function templateFor(status: PipelineStatus, ctx: TemplateContext): Email
         body: [
           `<p>Dear {{firstName}},</p>`,
           `<p>Thank you for applying for the {{jobTitle}} role at CosmoBits. We've reviewed your application and we'd like to take it to the next stage.</p>`,
-          `<p>The next step is [[describe it, e.g. a 30-minute video call with our founder, or a short take-home task]]. Please reply with two or three times that suit you over the coming week, Monday to Friday between 9:00 and 17:00 (Nairobi time), and we'll confirm one.</p>`,
+          `<p>The next step is a short call with our team, so we can get to know you and answer any questions you have about the role. Please reply with two or three times that suit you over the coming week, Monday to Friday between 9:00 and 17:00 (Nairobi time), and we'll confirm one.</p>`,
           `<p>If you have any questions before then, just reply to this email.</p>`,
           SIGN_OFF,
         ].join(''),
@@ -65,14 +66,8 @@ export function templateFor(status: PipelineStatus, ctx: TemplateContext): Email
         body: [
           `<p>Dear {{firstName}},</p>`,
           `<p>We'd like to invite you to an interview for the {{jobTitle}} role.</p>`,
-          `<ul>`,
-          `<li><strong>When:</strong> [[day, date and time]] (Nairobi time)</li>`,
-          `<li><strong>Where:</strong> [[APA Arcade, Level 1, Hurlingham, Nairobi, or a video call link]]</li>`,
-          `<li><strong>With:</strong> [[interviewer names and roles]]</li>`,
-          `<li><strong>Length:</strong> about [[45 minutes]]</li>`,
-          `</ul>`,
           `<p>We'll talk through your experience, a project you're proud of, and how you'd approach the kind of problems we work on for clients. There's nothing to prepare beyond being ready to talk about your own work.</p>`,
-          `<p>Please reply to confirm, or suggest another time if this one doesn't work for you.</p>`,
+          `<p>The interview can be at our office at APA Arcade, Level 1, Hurlingham, or on a video call, whichever suits you better. Please reply with two or three times that work for you over the coming week, Monday to Friday between 9:00 and 17:00 (Nairobi time), and we'll confirm one and send you the details.</p>`,
           SIGN_OFF,
         ].join(''),
       };

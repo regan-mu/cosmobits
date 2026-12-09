@@ -6,7 +6,7 @@ One line per change, so the team can review what moved and why. Spec: `.agents/u
 
 - **CV viewer in the admin:** PDFs open in the browser's viewer, .docx files are converted to a readable page, and old .doc files are download-only. The Download button stays.
 - **Stage emails:** moving an applicant to Shortlisted, Interview, Offer or Rejected pre-fills a professional email for that stage (`src/lib/hiring-templates.ts`), which you can edit before sending.
-  - Anything the admin must fill in is marked `[[like this]]`; sending is blocked until those are filled.
+  - Shortlist, interview and rejection emails can go out exactly as written (owner). Only the offer has `[[blanks]]` (amount, reporting line, conditions, reply-by date), and sending is blocked until they're filled.
   - The rejection is worded differently if the applicant was interviewed.
   - You can also send an email without changing the stage.
 - **History:** each change records the email that went with it (subject, body, any delivery error), shown in the applicant's history.
