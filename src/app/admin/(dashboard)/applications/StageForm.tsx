@@ -8,7 +8,6 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import {
-  EMAIL_BY_DEFAULT,
   fillTokens,
   templateFor,
   unfilledBlanks,
@@ -54,8 +53,9 @@ export default function StageForm({ currentStatus, context, bulkCount, onSubmit 
 
   const chooseStatus = (next: string) => {
     setStatus(next);
+    // "Email only" pre-fills the current stage's email, so one skipped on the move can be sent later.
     const stage = (next === EMAIL_ONLY ? currentStatus : next) as PipelineStatus | undefined;
-    const draft = stage && next !== EMAIL_ONLY ? templateFor(stage, { firstName: '', jobTitle: '', ...context } as TemplateContext) : null;
+    const draft = stage ? templateFor(stage, { firstName: '', jobTitle: '', ...context } as TemplateContext) : null;
     if (draft) {
       // Single: fill names now so the admin reads exactly what goes out. Bulk: leave {{firstName}} for each applicant.
       const fill = (t: string, html: boolean) =>
@@ -66,7 +66,8 @@ export default function StageForm({ currentStatus, context, bulkCount, onSubmit 
       setSubject('');
       setBody(bulk ? '<p>Dear {{firstName}},</p><p></p>' : `<p>Dear ${context.firstName ?? ''},</p><p></p>`);
     }
-    setSendEmail(next === EMAIL_ONLY || EMAIL_BY_DEFAULT.includes(next as PipelineStatus));
+    // Off by default so a status change never emails anyone by mistake (owner).
+    setSendEmail(next === EMAIL_ONLY);
   };
 
   const blanks = useMemo(() => (sendEmail ? unfilledBlanks(subject + body) : []), [sendEmail, subject, body]);
@@ -92,6 +93,11 @@ export default function StageForm({ currentStatus, context, bulkCount, onSubmit 
   };
 
   const stages = Object.entries(APPLICATION_STATUS).filter(([value]) => value !== currentStatus);
+  const currentLabel = currentStatus ? APPLICATION_STATUS[currentStatus].label : '';
+  const emailOnlyLabel =
+    currentStatus && templateFor(currentStatus as PipelineStatus, { firstName: '', jobTitle: '', senderName: '' })
+      ? `Send the ${currentLabel} email (keep the stage)`
+      : 'Email only (keep the current stage)';
   const verb = status === EMAIL_ONLY ? 'Send email' : sendEmail ? 'Update and send email' : 'Update status';
 
   return (
@@ -106,17 +112,33 @@ export default function StageForm({ currentStatus, context, bulkCount, onSubmit 
             {label}
           </option>
         ))}
-        {!bulk && <option value={EMAIL_ONLY}>Email only (keep the current stage)</option>}
+        {!bulk && <option value={EMAIL_ONLY}>{emailOnlyLabel}</option>}
       </select>
 
       {status && (
         <>
           {status !== EMAIL_ONLY && (
-            <label className="flex items-center gap-2 text-sm text-gray-700">
-              <input type="checkbox" checked={sendEmail} onChange={(e) => setSendEmail(e.target.checked)} />
+            <button
+              type="button"
+              role="switch"
+              aria-checked={sendEmail}
+              onClick={() => setSendEmail((on) => !on)}
+              className="flex items-center gap-3 text-sm text-gray-700"
+            >
+              <span
+                className={`relative inline-flex h-5 w-9 shrink-0 rounded-full transition-colors ${
+                  sendEmail ? 'bg-primary-dark' : 'bg-gray-300'
+                }`}
+              >
+                <span
+                  className={`absolute top-0.5 left-0.5 h-4 w-4 rounded-full bg-white shadow transition-transform ${
+                    sendEmail ? 'translate-x-4' : ''
+                  }`}
+                />
+              </span>
               <Mail className="w-4 h-4 text-gray-400" />
-              Email {bulk ? 'each applicant' : 'the applicant'}
-            </label>
+              {sendEmail ? `Email ${bulk ? 'each applicant' : 'the applicant'}: on` : 'No email: status change only'}
+            </button>
           )}
 
           {sendEmail && (
