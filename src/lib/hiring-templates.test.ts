@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  EMAIL_BY_DEFAULT,
+  TEMPLATED_STAGES,
   fillTokens,
   firstNameOf,
   templateFor,
@@ -20,8 +20,8 @@ const ctx: TemplateContext = {
 };
 
 describe('templates', () => {
-  it('has an email for every stage that is emailed by default, using only known tokens', () => {
-    for (const status of EMAIL_BY_DEFAULT) {
+  it('has an email for every templated stage, using only known tokens', () => {
+    for (const status of TEMPLATED_STAGES) {
       const draft = templateFor(status, ctx)!;
       expect(draft).not.toBeNull();
       expect(unknownTokens(draft.subject + draft.body)).toEqual([]);

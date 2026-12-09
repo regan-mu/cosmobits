@@ -8,7 +8,8 @@ One line per change, so the team can review what moved and why. Spec: `.agents/u
 - **Stage emails:** moving an applicant to Shortlisted, Interview, Offer or Rejected pre-fills a professional email for that stage (`src/lib/hiring-templates.ts`), which you can edit before sending.
   - Shortlist, interview and rejection emails can go out exactly as written (owner). Only the offer has `[[blanks]]` (amount, reporting line, conditions, reply-by date), and sending is blocked until they're filled.
   - The rejection is worded differently if the applicant was interviewed.
-  - You can also send an email without changing the stage.
+  - Emailing is an on/off switch, **off by default**, so a status change never emails anyone by mistake (owner).
+  - An email skipped on the move can be sent later: "Send the <stage> email (keep the stage)" pre-fills the current stage's email.
 - **History:** each change records the email that went with it (subject, body, any delivery error), shown in the applicant's history.
 - **Bulk moves:** select several applications and move them together, each emailed with their own name. Sent as one Resend batch.
 - **Database:** migration `20261209090000_application_emails` adds three nullable columns to `ApplicationStatusUpdate`.

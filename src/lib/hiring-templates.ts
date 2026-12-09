@@ -109,8 +109,8 @@ export function templateFor(status: PipelineStatus, ctx: TemplateContext): Email
   }
 }
 
-/** Statuses whose email is ticked by default when you move an applicant there. */
-export const EMAIL_BY_DEFAULT: PipelineStatus[] = ['SHORTLISTED', 'INTERVIEW', 'OFFER', 'REJECTED'];
+/** Stages that have a standard email. Emailing is always off until the admin switches it on (owner). */
+export const TEMPLATED_STAGES: PipelineStatus[] = ['SHORTLISTED', 'INTERVIEW', 'OFFER', 'REJECTED'];
 
 /** Replace {{tokens}}. Values are HTML-escaped; unknown tokens are left as they are. */
 export function fillTokens(text: string, ctx: Partial<TemplateContext>, { html = true } = {}): string {
