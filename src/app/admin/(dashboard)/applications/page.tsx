@@ -2,12 +2,16 @@
 
 import { Suspense, useCallback, useEffect, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
+import { useSession } from 'next-auth/react';
+import { toast } from 'sonner';
 import { format } from 'date-fns';
 import { ChevronRight, FileText, Inbox, Mail, MailX, Search, X } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
+import StageForm from './StageForm';
 import ApplicationDrawer from './ApplicationDrawer';
 import { APPLICATION_STATUS, type ApplicationRow } from './types';
 
@@ -28,6 +32,9 @@ function ApplicationsContent() {
   const [status, setStatus] = useState('');
   const [jobId, setJobId] = useState(searchParams.get('jobId') || '');
   const [openId, setOpenId] = useState<string | null>(searchParams.get('id'));
+  const [selected, setSelected] = useState<Set<string>>(new Set());
+  const [bulkOpen, setBulkOpen] = useState(false);
+  const { data: session } = useSession();
 
   const fetchRows = useCallback(async () => {
     setLoading(true);
@@ -39,6 +46,7 @@ function ApplicationsContent() {
       const res = await fetch(`/api/admin/applications?${params}`);
       const data = await res.json();
       setRows(data.applications || []);
+      setSelected(new Set());
       if (data.pagination) setPaging(data.pagination);
     } catch (error) {
       console.error('Failed to fetch applications:', error);
@@ -64,6 +72,42 @@ function ApplicationsContent() {
   };
 
   const hasFilters = search || status || jobId;
+
+  const toggle = (id: string) =>
+    setSelected((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  const allOnPage = rows.length > 0 && rows.every((r) => selected.has(r.id));
+  const selectedRows = rows.filter((r) => selected.has(r.id));
+  const sameJob = selectedRows.length > 0 && selectedRows.every((r) => r.job.id === selectedRows[0].job.id);
+
+  const bulkMove = async (payload: { status: string; comment: string; email: { subject: string; body: string } | null }) => {
+    try {
+      const res = await fetch('/api/admin/applications/bulk', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ids: [...selected], ...payload }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Could not update the applications');
+      const failed = (data.results as { emailError: string | null }[]).filter((r) => r.emailError);
+      if (payload.email && failed.length) {
+        toast.warning(`Stages saved, but ${failed.length} email(s) failed: ${failed[0].emailError}`);
+      } else {
+        toast.success(`${data.results.length} application(s) updated${payload.email ? ' and emailed' : ''}`);
+      }
+      setBulkOpen(false);
+      fetchRows();
+      return null;
+    } catch (error) {
+      const message = error instanceof Error ? error.message : 'Could not update the applications';
+      toast.error(message);
+      return message;
+    }
+  };
 
   return (
     <div className="space-y-6">
@@ -139,6 +183,20 @@ function ApplicationsContent() {
         )}
       </div>
 
+      {selected.size > 0 && (
+        <div className="sticky top-16 z-20 flex items-center justify-between gap-3 rounded-xl bg-primary-dark px-4 py-3 text-sm text-white shadow">
+          <span>{selected.size} selected</span>
+          <span className="flex gap-2">
+            <Button size="sm" variant="ghost" className="text-white/80 hover:text-white" onClick={() => setSelected(new Set())}>
+              Clear
+            </Button>
+            <Button size="sm" className="bg-white text-primary-dark hover:bg-white/90" onClick={() => setBulkOpen(true)}>
+              Move and email…
+            </Button>
+          </span>
+        </div>
+      )}
+
       <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
         {loading ? (
           <div className="p-8 flex justify-center">
@@ -156,6 +214,14 @@ function ApplicationsContent() {
           <Table>
             <TableHeader>
               <TableRow className="bg-gray-50/50">
+                <TableHead className="w-10">
+                  <input
+                    type="checkbox"
+                    aria-label="Select all on this page"
+                    checked={allOnPage}
+                    onChange={() => setSelected(allOnPage ? new Set() : new Set(rows.map((r) => r.id)))}
+                  />
+                </TableHead>
                 <TableHead className="font-semibold text-primary-dark">Applicant</TableHead>
                 <TableHead className="font-semibold text-primary-dark">Job</TableHead>
                 <TableHead className="font-semibold text-primary-dark">Status</TableHead>
@@ -168,6 +234,14 @@ function ApplicationsContent() {
             <TableBody>
               {rows.map((row) => (
                 <TableRow key={row.id} className="cursor-pointer hover:bg-gray-50" onClick={() => setOpenId(row.id)}>
+                  <TableCell onClick={(e) => e.stopPropagation()}>
+                    <input
+                      type="checkbox"
+                      aria-label={`Select ${row.name}`}
+                      checked={selected.has(row.id)}
+                      onChange={() => toggle(row.id)}
+                    />
+                  </TableCell>
                   <TableCell>
                     <p className="font-medium text-gray-900">{row.name}</p>
                     <p className="text-sm text-gray-500">{row.email}</p>
@@ -240,6 +314,25 @@ function ApplicationsContent() {
       </div>
 
       <ApplicationDrawer applicationId={openId} onClose={closeDrawer} onUpdated={fetchRows} />
+
+      <Dialog open={bulkOpen} onOpenChange={setBulkOpen}>
+        <DialogContent className="max-h-[90vh] overflow-y-auto bg-white sm:max-w-2xl">
+          <DialogTitle className="text-primary-dark">Move {selected.size} application(s)</DialogTitle>
+          <p className="text-sm text-gray-500">
+            {selectedRows.map((r) => r.name).join(', ')}
+          </p>
+          {bulkOpen && (
+            <StageForm
+              bulkCount={selected.size}
+              context={{
+                senderName: session?.user?.name ?? 'The CosmoBits team',
+                ...(sameJob ? { jobTitle: selectedRows[0].job.title } : {}),
+              }}
+              onSubmit={bulkMove}
+            />
+          )}
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

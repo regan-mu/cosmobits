@@ -2,6 +2,17 @@
 
 One line per change, so the team can review what moved and why. Spec: `.agents/ui-rewrite.md`. Progress: `.agents/ui-rewrite-tracker.md`.
 
+## 2026-12-09: Hiring pipeline (branch `hiring-pipeline`)
+
+- **CV viewer in the admin:** PDFs open in the browser's viewer, .docx files are converted to a readable page, and old .doc files are download-only. The Download button stays.
+- **Stage emails:** moving an applicant to Shortlisted, Interview, Offer or Rejected pre-fills a professional email for that stage (`src/lib/hiring-templates.ts`), which you can edit before sending.
+  - Shortlist, interview and rejection emails can go out exactly as written (owner). Only the offer has `[[blanks]]` (amount, reporting line, conditions, reply-by date), and sending is blocked until they're filled.
+  - The rejection is worded differently if the applicant was interviewed.
+  - You can also send an email without changing the stage.
+- **History:** each change records the email that went with it (subject, body, any delivery error), shown in the applicant's history.
+- **Bulk moves:** select several applications and move them together, each emailed with their own name. Sent as one Resend batch.
+- **Database:** migration `20261209090000_application_emails` adds three nullable columns to `ApplicationStatusUpdate`.
+
 ## 2026-12-08: Careers (branch `careers`)
 
 - Visible breadcrumb trails removed from the service, careers and job pages (owner). The `BreadcrumbList` structured data stays, since it only affects how search results show the page's path.

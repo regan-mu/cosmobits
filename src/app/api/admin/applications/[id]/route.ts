@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { auth } from '@/lib/auth';
 import prisma from '@/lib/prisma';
-import { ApplicationStatus } from '@/generated/prisma/enums';
+import { moveApplications, PipelineError } from '@/lib/pipeline';
 
 type Ctx = { params: Promise<{ id: string }> };
 
@@ -17,7 +17,19 @@ const detailSelect = {
   emailSent: true,
   emailError: true,
   createdAt: true,
-  job: { select: { id: true, title: true, slug: true } },
+  job: {
+    select: {
+      id: true,
+      title: true,
+      slug: true,
+      startDate: true,
+      duration: true,
+      compensation: true,
+      workplaceType: true,
+      location: true,
+      officeAddress: true,
+    },
+  },
   resume: { select: { fileName: true, mimeType: true, size: true, sha256: true } },
   statusHistory: { orderBy: { createdAt: 'asc' as const } },
 };
@@ -35,33 +47,26 @@ export async function GET(_request: NextRequest, { params }: Ctx) {
   return NextResponse.json(application);
 }
 
-// PATCH /api/admin/applications/[id] - change status, with an optional comment
+// PATCH /api/admin/applications/[id] - change stage, optionally emailing the applicant
+// Body: { status, comment?, email?: { subject, body } }
 export async function PATCH(request: NextRequest, { params }: Ctx) {
   const session = await auth();
   if (!session?.user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 
-  const { status, comment } = await request.json();
-  if (!(Object.values(ApplicationStatus) as string[]).includes(status)) {
-    return NextResponse.json({ error: 'Invalid status' }, { status: 400 });
-  }
-
+  const id = (await params).id;
+  const { status, comment, email } = await request.json();
   try {
-    const application = await prisma.jobApplication.update({
-      where: { id: (await params).id },
-      data: {
-        currentStatus: status,
-        statusHistory: {
-          create: {
-            status,
-            comment: typeof comment === 'string' && comment.trim() ? comment.trim().slice(0, 2000) : null,
-            updatedBy: session.user.email || 'Admin',
-          },
-        },
-      },
-      select: detailSelect,
+    const [result] = await moveApplications({
+      ids: [id],
+      status,
+      comment,
+      email,
+      sender: { email: session.user.email ?? '', name: session.user.name ?? 'The CosmoBits team' },
     });
-    return NextResponse.json(application);
+    const application = await prisma.jobApplication.findUnique({ where: { id }, select: detailSelect });
+    return NextResponse.json({ application, result });
   } catch (error) {
+    if (error instanceof PipelineError) return NextResponse.json({ error: error.message }, { status: error.status });
     console.error('Error updating application:', error);
     return NextResponse.json({ error: 'Failed to update application' }, { status: 500 });
   }

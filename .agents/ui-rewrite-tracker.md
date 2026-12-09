@@ -144,6 +144,8 @@ These items come from [`seo-audit-2026-11.md`](seo-audit-2026-11.md) and can't b
 - [ ] **Owner:** in `/admin/jobs`, review the AI Engineering Intern draft, set its closing date (the advert said "close on `<deadline>`"), and set it to Open.
 - [ ] **Owner:** the privacy policy must cover applicant data: what's collected (name, email, phone, links, CV), why (to assess the application), how long it's kept (suggest 12 months, then deleted), and how to ask for deletion. The apply form links to `/privacy` and says deletion requests go to hello@cosmobits.tech.
 - [ ] **Owner, after deploy:** Search Console → URL Inspection → request indexing for `/careers` and each live job.
+- [x] Hiring pipeline (9 Dec 2026): CV viewer (PDF inline, .docx converted), stage emails with editable templates and `[[blank]]` checks, bulk moves, emails in the history.
+- [ ] **Owner:** read the four email templates in `src/lib/hiring-templates.ts` (or in the admin by picking a stage) and say if any wording should change, e.g. the reply window, the interview format or the offer conditions.
 - [ ] Later: move CVs to object storage (S3 or Vercel Blob) when volume grows; only `src/lib/resume-storage.ts` changes.
 
 ## PR 5: Quality pass (spec 10), later round
