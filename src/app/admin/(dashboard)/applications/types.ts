@@ -48,4 +48,25 @@ export interface ApplicationDetail extends Omit<ApplicationRow, 'job' | 'resume'
     emailError: string | null;
     createdAt: string;
   }[];
+  notes: ApplicationNote[];
+}
+
+export type NoteKindKey = 'NOTE' | 'CV_REVIEW' | 'QUESTION' | 'INTERVIEW';
+
+export const NOTE_KIND: Record<NoteKindKey, { label: string; className: string }> = {
+  NOTE: { label: 'Note', className: 'bg-gray-100 text-gray-700 border-gray-200' },
+  CV_REVIEW: { label: 'CV review', className: 'bg-sky-100 text-sky-700 border-sky-200' },
+  QUESTION: { label: 'Interview question', className: 'bg-amber-100 text-amber-800 border-amber-200' },
+  INTERVIEW: { label: 'Interview notes', className: 'bg-purple-100 text-purple-700 border-purple-200' },
+};
+
+export interface ApplicationNote {
+  id: string;
+  kind: NoteKindKey;
+  body: string;
+  stage: ApplicationStatusKey;
+  authorEmail: string;
+  authorName: string | null;
+  createdAt: string;
+  editedAt: string | null;
 }
