@@ -271,6 +271,10 @@ model ApplicationStatusUpdate {
   status        ApplicationStatus
   comment       String?
   updatedBy     String?
+  // Email sent to the applicant with this change (pipeline templates in src/lib/hiring-templates.ts)
+  emailSubject  String?
+  emailBody     String?
+  emailError    String?
   createdAt     DateTime          @default(now())
   applicationId String
   application   JobApplication    @relation(fields: [applicationId], references: [id], onDelete: Cascade)

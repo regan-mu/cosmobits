@@ -26,13 +26,26 @@ export interface ApplicationDetail extends Omit<ApplicationRow, 'job' | 'resume'
   linkedinUrl: string | null;
   consentAt: string;
   emailError: string | null;
-  job: { id: string; title: string; slug: string };
+  job: {
+    id: string;
+    title: string;
+    slug: string;
+    startDate: string | null;
+    duration: string | null;
+    compensation: string | null;
+    workplaceType: 'ONSITE' | 'HYBRID' | 'REMOTE';
+    location: string;
+    officeAddress: string | null;
+  };
   resume: { fileName: string; mimeType: string; size: number; sha256: string } | null;
   statusHistory: {
     id: string;
     status: ApplicationStatusKey;
     comment: string | null;
     updatedBy: string | null;
+    emailSubject: string | null;
+    emailBody: string | null;
+    emailError: string | null;
     createdAt: string;
   }[];
 }
