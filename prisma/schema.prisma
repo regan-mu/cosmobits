@@ -245,6 +245,7 @@ model JobApplication {
 
   resume        ResumeFile?
   statusHistory ApplicationStatusUpdate[]
+  notes         ApplicationNote[]
 
   @@unique([jobId, email])
   @@index([jobId])
@@ -281,4 +282,30 @@ model ApplicationStatusUpdate {
 
   @@index([applicationId])
   @@index([createdAt])
+}
+
+enum NoteKind {
+  NOTE
+  CV_REVIEW
+  QUESTION
+  INTERVIEW
+}
+
+// Free notes on an applicant, added at any time (CV review, interview questions,
+// notes taken during the interview). Separate from stage changes. Body is sanitised HTML.
+model ApplicationNote {
+  id            String            @id @default(cuid())
+  applicationId String
+  application   JobApplication    @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  kind          NoteKind          @default(NOTE)
+  body          String
+  // Applicant's stage when the note was written
+  stage         ApplicationStatus
+  authorEmail   String
+  authorName    String?
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
+  editedAt      DateTime?
+
+  @@index([applicationId, createdAt])
 }

@@ -12,6 +12,11 @@ One line per change, so the team can review what moved and why. Spec: `.agents/u
   - Emailing is an on/off switch, **off by default**, so a status change never emails anyone by mistake (owner).
   - An email skipped on the move can be sent later: "Send the <stage> email (keep the stage)" pre-fills the current stage's email.
 - **History:** each change records the email that went with it (subject, body, any delivery error), shown in the applicant's history.
+- **Notes (owner):** each applicant has a Notes tab for notes added at any time, separate from stage changes: CV review, interview questions, interview notes, or a plain note.
+  - Rich text, newest first, filterable by type. Each note shows who wrote it, when, and the applicant's stage at the time.
+  - Only the author can edit (marked "edited") or delete a note.
+  - An unsaved note is kept in the browser per applicant, so closing the drawer mid-interview doesn't lose it. The tab you're on stays open as you move between applicants.
+  - Migration `20261209150000_application_notes` adds the `ApplicationNote` table.
 - **Bulk moves:** select several applications and move them together, each emailed with their own name. Sent as one Resend batch.
 - **Database:** migration `20261209090000_application_emails` adds three nullable columns to `ApplicationStatusUpdate`.
 

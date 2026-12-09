@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { auth } from '@/lib/auth';
 import prisma from '@/lib/prisma';
 import { moveApplications, PipelineError } from '@/lib/pipeline';
+import { noteSelect } from '@/lib/application-notes';
 
 type Ctx = { params: Promise<{ id: string }> };
 
@@ -32,6 +33,7 @@ const detailSelect = {
   },
   resume: { select: { fileName: true, mimeType: true, size: true, sha256: true } },
   statusHistory: { orderBy: { createdAt: 'asc' as const } },
+  notes: { orderBy: { createdAt: 'desc' as const }, select: noteSelect },
 };
 
 // GET /api/admin/applications/[id] - one application with history (CV metadata only)
