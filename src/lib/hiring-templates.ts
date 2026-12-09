@@ -29,7 +29,8 @@ export type EmailDraft = { subject: string; body: string };
 
 const escape = (v: string) => v.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-const SIGN_OFF = `<p>Kind regards,<br>{{senderName}}<br>CosmoBits Technologies</p>`;
+// Signed by the company, not a person: the admin adds their own name if they want to (owner).
+const SIGN_OFF = `<p>Kind regards,<br>CosmoBits Technologies</p>`;
 
 function offerSummary(raw: TemplateContext) {
   const e = (v: string | null | undefined) => (v ? escape(v) : v);

@@ -26,7 +26,8 @@ describe('templates', () => {
       expect(draft).not.toBeNull();
       expect(unknownTokens(draft.subject + draft.body)).toEqual([]);
       expect(draft.body).toContain('{{firstName}}');
-      expect(draft.body).toContain('{{senderName}}');
+      expect(draft.body).not.toContain('{{senderName}}');
+      expect(draft.body).toContain('Kind regards,<br>CosmoBits Technologies');
     }
   });
 
