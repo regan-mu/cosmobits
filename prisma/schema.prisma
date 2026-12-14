@@ -177,6 +177,12 @@ enum JobClosedReason {
   CAP_REACHED
 }
 
+// WEBSITE: applied through /careers. ADMIN: added by the team, e.g. from an emailed CV.
+enum ApplicationSource {
+  WEBSITE
+  ADMIN
+}
+
 enum ApplicationStatus {
   NEW
   SHORTLISTED
@@ -226,15 +232,19 @@ model JobPost {
 }
 
 model JobApplication {
-  id          String   @id @default(cuid())
+  id          String            @id @default(cuid())
   jobId       String
-  job         JobPost  @relation(fields: [jobId], references: [id], onDelete: Restrict)
+  job         JobPost           @relation(fields: [jobId], references: [id], onDelete: Restrict)
   name        String
   email       String
-  phone       String
+  phone       String?
   githubUrl   String?
   linkedinUrl String?
-  consentAt   DateTime
+  // Set when the applicant ticks the consent box on the website; null for one added by an admin
+  consentAt   DateTime?
+  source      ApplicationSource @default(WEBSITE)
+  // Email of the admin who added it (source ADMIN)
+  addedBy     String?
 
   currentStatus ApplicationStatus @default(NEW)
   emailSent     Boolean           @default(false)

@@ -14,6 +14,8 @@ const detailSelect = {
   githubUrl: true,
   linkedinUrl: true,
   consentAt: true,
+  source: true,
+  addedBy: true,
   currentStatus: true,
   emailSent: true,
   emailError: true,

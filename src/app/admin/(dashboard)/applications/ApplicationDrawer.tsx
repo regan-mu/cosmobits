@@ -184,15 +184,17 @@ export default function ApplicationDrawer({
                       {app.email}
                     </a>
                   </div>
-                  <div className="flex items-center gap-2">
-                    <Phone className="w-4 h-4 text-gray-400" />
-                    <a
-                      href={`tel:${app.phone.replace(/[^\d+]/g, "")}`}
-                      className="text-primary-dark hover:underline"
-                    >
-                      {app.phone}
-                    </a>
-                  </div>
+                  {app.phone && (
+                    <div className="flex items-center gap-2">
+                      <Phone className="w-4 h-4 text-gray-400" />
+                      <a
+                        href={`tel:${app.phone.replace(/[^\d+]/g, "")}`}
+                        className="text-primary-dark hover:underline"
+                      >
+                        {app.phone}
+                      </a>
+                    </div>
+                  )}
                   {[app.githubUrl, app.linkedinUrl]
                     .filter(Boolean)
                     .map((url) => (
@@ -242,16 +244,25 @@ export default function ApplicationDrawer({
                 )}
 
                 <div className="text-xs text-gray-500 space-y-1">
-                  <p>
-                    Applied{" "}
-                    {format(new Date(app.createdAt), "d MMM yyyy, HH:mm")}
-                  </p>
-                  <p className="flex items-center gap-1">
-                    <ShieldCheck className="w-3.5 h-3.5" />
-                    Consent to store their application given{" "}
-                    {format(new Date(app.consentAt), "d MMM yyyy, HH:mm")}
-                  </p>
-                  {!app.emailSent && (
+                  {app.source === "ADMIN" ? (
+                    <p>
+                      Added by {app.addedBy ?? "the team"} on{" "}
+                      {format(new Date(app.createdAt), "d MMM yyyy, HH:mm")}
+                    </p>
+                  ) : (
+                    <p>
+                      Applied{" "}
+                      {format(new Date(app.createdAt), "d MMM yyyy, HH:mm")}
+                    </p>
+                  )}
+                  {app.consentAt && (
+                    <p className="flex items-center gap-1">
+                      <ShieldCheck className="w-3.5 h-3.5" />
+                      Consent to store their application given{" "}
+                      {format(new Date(app.consentAt), "d MMM yyyy, HH:mm")}
+                    </p>
+                  )}
+                  {app.source === "WEBSITE" && !app.emailSent && (
                     <p className="text-amber-700">
                       Application confirmation not sent
                       {app.emailError ? `: ${app.emailError}` : ""}

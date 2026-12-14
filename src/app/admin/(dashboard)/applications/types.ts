@@ -13,9 +13,11 @@ export interface ApplicationRow {
   id: string;
   name: string;
   email: string;
-  phone: string;
+  phone: string | null;
   currentStatus: ApplicationStatusKey;
   emailSent: boolean;
+  /** WEBSITE: applied through /careers. ADMIN: added by the team. */
+  source: 'WEBSITE' | 'ADMIN';
   createdAt: string;
   job: { id: string; title: string };
   resume: { fileName: string; size: number } | null;
@@ -24,7 +26,8 @@ export interface ApplicationRow {
 export interface ApplicationDetail extends Omit<ApplicationRow, 'job' | 'resume'> {
   githubUrl: string | null;
   linkedinUrl: string | null;
-  consentAt: string;
+  consentAt: string | null;
+  addedBy: string | null;
   emailError: string | null;
   job: {
     id: string;

@@ -2,6 +2,14 @@
 
 One line per change, so the team can review what moved and why. Spec: `.agents/ui-rewrite.md`. Progress: `.agents/ui-rewrite-tracker.md`.
 
+## 2026-12-14: Add applicants from the admin (branch `hiring-pipeline`)
+
+- **Add applicant (owner):** a button on Applications adds someone who applied another way, such as by email. Job (any job, open or closed), name, email, an optional phone, GitHub, LinkedIn and CV, a starting stage, and a note on where it came from, saved in the history.
+  - Nothing is emailed to them when they're added. Stage emails can be sent from their drawer as usual.
+  - The drawer says "Added by <admin> on <date>", with no website consent line, and the list shows "Added by team" instead of the confirmation status.
+  - They count towards the job's application cap like any other application.
+- **Database:** migration `20261214090000_admin_added_applications` adds `source` (WEBSITE or ADMIN) and `addedBy` to `JobApplication`, and makes `phone` and `consentAt` nullable.
+
 ## 2026-12-09: Hiring pipeline (branch `hiring-pipeline`)
 
 - **CV viewer in the admin:** PDFs open in the browser's viewer, .docx files are converted to a readable page, and old .doc files are download-only. The Download button stays.
