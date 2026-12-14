@@ -6,6 +6,7 @@ import prisma from '@/lib/prisma';
 import { Prisma } from '@/generated/prisma/client';
 import { verifyRecaptcha } from '@/lib/recaptcha';
 import { isLive, revalidateCareers } from '@/lib/jobs';
+import { applicantFields } from '@/lib/applicant-input';
 import { saveResume, validateResume, MAX_RESUME_BYTES } from '@/lib/resume-storage';
 import { SITE_URL } from '@/lib/seo';
 import ApplicationReceivedEmail from '@/emails/ApplicationReceivedEmail';
@@ -13,32 +14,13 @@ import AdminApplicationEmail from '@/emails/AdminApplicationEmail';
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
-const optionalUrl = (host: RegExp, message: string) =>
-  z
-    .string()
-    .trim()
-    .optional()
-    .transform((v) => v || undefined)
-    .refine((v) => {
-      if (!v) return true;
-      try {
-        const url = new URL(v);
-        return url.protocol === 'https:' && host.test(url.hostname);
-      } catch {
-        return false;
-      }
-    }, message);
-
 const schema = z.object({
   jobId: z.string().min(1),
-  name: z.string().trim().min(2, 'Enter your name.').max(120),
-  email: z.string().trim().toLowerCase().email('Enter a valid email address.').max(200),
-  phone: z
-    .string()
-    .trim()
-    .regex(/^\+?[\d\s()-]{7,20}$/, 'Enter a phone number like +254 712 345 678.'),
-  githubUrl: optionalUrl(/^(www\.)?github\.com$/i, 'Enter a GitHub link like https://github.com/yourname.'),
-  linkedinUrl: optionalUrl(/^([a-z]{2,3}\.)?linkedin\.com$/i, 'Enter a LinkedIn link like https://www.linkedin.com/in/yourname.'),
+  name: applicantFields.name,
+  email: applicantFields.email,
+  phone: applicantFields.phone,
+  githubUrl: applicantFields.githubUrl,
+  linkedinUrl: applicantFields.linkedinUrl,
   consent: z.literal('yes', { message: 'Tick the box to agree to us storing your application.' }),
 });
 

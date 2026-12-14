@@ -5,7 +5,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { useSession } from 'next-auth/react';
 import { toast } from 'sonner';
 import { format } from 'date-fns';
-import { ChevronRight, FileText, Inbox, Mail, MailX, Search, X } from 'lucide-react';
+import { ChevronRight, FileText, Inbox, Mail, MailX, Search, UserPlus, X } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -13,6 +13,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 import StageForm from './StageForm';
 import ApplicationDrawer from './ApplicationDrawer';
+import AddApplicantDialog from './AddApplicantDialog';
 import { APPLICATION_STATUS, type ApplicationRow } from './types';
 
 type JobOption = { id: string; title: string };
@@ -34,6 +35,7 @@ function ApplicationsContent() {
   const [openId, setOpenId] = useState<string | null>(searchParams.get('id'));
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [bulkOpen, setBulkOpen] = useState(false);
+  const [addOpen, setAddOpen] = useState(false);
   const { data: session } = useSession();
 
   const fetchRows = useCallback(async () => {
@@ -116,9 +118,15 @@ function ApplicationsContent() {
           <h1 className="text-2xl font-bold text-primary-dark" style={{ fontFamily: 'var(--font-display)' }}>
             Applications
           </h1>
-          <p className="text-gray-500 mt-1">Job applications from /careers, with their CVs.</p>
+          <p className="text-gray-500 mt-1">Job applications from /careers and ones added by the team, with their CVs.</p>
         </div>
-        <div className="text-sm text-gray-500">{paging.total} total</div>
+        <div className="flex items-center gap-4">
+          <span className="text-sm text-gray-500">{paging.total} total</span>
+          <Button onClick={() => setAddOpen(true)} className="bg-primary-dark text-white hover:bg-primary-dark/90">
+            <UserPlus className="mr-1.5 h-4 w-4" />
+            Add applicant
+          </Button>
+        </div>
       </div>
 
       <div className="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 flex flex-col sm:flex-row gap-3">
@@ -267,7 +275,9 @@ function ApplicationsContent() {
                     )}
                   </TableCell>
                   <TableCell>
-                    {row.emailSent ? (
+                    {row.source === 'ADMIN' ? (
+                      <span className="text-sm text-gray-500">Added by team</span>
+                    ) : row.emailSent ? (
                       <span className="flex items-center gap-1.5 text-green-600 text-sm">
                         <Mail className="w-4 h-4" />
                         Sent
@@ -312,6 +322,18 @@ function ApplicationsContent() {
           </div>
         )}
       </div>
+
+      <AddApplicantDialog
+        open={addOpen}
+        onOpenChange={setAddOpen}
+        jobs={jobs}
+        defaultJobId={jobId || undefined}
+        onAdded={(id) => {
+          setAddOpen(false);
+          fetchRows();
+          setOpenId(id);
+        }}
+      />
 
       <ApplicationDrawer applicationId={openId} onClose={closeDrawer} onUpdated={fetchRows} />
 
